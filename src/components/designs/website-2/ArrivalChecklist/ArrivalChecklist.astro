@@ -1,0 +1,32 @@
+---
+const actions = [
+  { title: 'Shut off the water.', text: 'Close the sink/toilet valve or your main shut-off. Active pipe break? Call us—we extract while coordinating with your plumber.' },
+  { title: 'Turn off room breakers.', text: 'Never step into standing water near outlets or appliances.' },
+  { title: 'Snap quick photos.', text: 'Take wide shots of wet rooms before moving items for your insurance adjuster.' },
+  { title: 'Leave fans off for dirty water.', text: 'Blowing fans on sewage or muddy floodwater spreads bacteria and mold spores.' },
+];
+---
+<section class="arrival" id="arrival-checklist" aria-labelledby="arrival-title" data-w2-checklist><div class="wrap">
+  <div class="intro"><h2 id="arrival-title">4 Things to Do Right Now <span>(Before Our Crew Arrives)</span></h2><div class="progress"><p data-progress-text aria-live="polite">0 of 4 complete</p><progress value="0" max="4" data-progress-bar aria-label="Checklist completion"></progress></div></div>
+  <ol class="list">{actions.map(action => <li><label><input type="checkbox"/><span><span class="title" role="heading" aria-level="3">{action.title}</span><span class="description">{action.text}</span></span></label></li>)}</ol>
+  <div class="help"><div><strong>Can't find your main shut-off valve?</strong></div><a href="#moisture-check">Call (404) XXX-XXXX-our live Atlanta dispatcher will talk you through it right now <span aria-hidden="true">→</span></a></div>
+</div></section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-w2-checklist]').forEach(section => {
+  const boxes = Array.from(section.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+  const label=section.querySelector<HTMLElement>('[data-progress-text]');
+  const progress=section.querySelector<HTMLProgressElement>('[data-progress-bar]');
+  const update=()=>{const count=boxes.filter(box=>box.checked).length;if(label)label.textContent=String(count)+' of '+String(boxes.length)+' complete';if(progress)progress.value=count;};
+  boxes.forEach(box=>box.addEventListener('change',update));update();
+});
+</script>
+<style>
+.arrival{background:#edf3f6;padding:80px 0;color:#102a43}.wrap{max-width:1080px;margin:auto;padding:0 26px}.intro{display:grid;grid-template-columns:1fr 230px;gap:25px;align-items:end;margin-bottom:30px}.arrival h2{font-size:clamp(32px,4vw,48px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:0}.arrival h2 span{display:block;color:#167980}.progress{background:#fff;border-radius:0;padding:18px}.progress p{font-size:13px;margin:0 0 10px;font-weight:800}.progress progress{width:100%;height:11px;accent-color:#167980}.list{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:0;padding:0;list-style:none}.list li{background:#fff;border:1px solid #dce4ea;border-radius:0;overflow:hidden}.list label{display:flex;align-items:flex-start;gap:16px;padding:22px;cursor:pointer;height:100%}.list label:has(input:checked){background:#edf3f6}.list input{width:23px;height:23px;accent-color:#167980;flex-shrink:0;margin:1px 0 0}.title{font-size:19px;font-weight:800;display:block;margin:0 0 9px}.description{font-size:14px;line-height:1.65;display:block;color:#486581}.help{margin-top:22px;background:#102a43;color:#fff;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:0;font-size:15px}.help p{font-size:13px;line-height:1.6;color:#dce7ee;margin:6px 0 0}.help a{background:#a6d8db;color:#102a43;padding:12px 15px;border-radius:0;text-decoration:none;font-weight:800;white-space:nowrap}@media(max-width:700px){.arrival{padding:55px 0}.intro,.list{grid-template-columns:1fr}.help{align-items:flex-start;flex-direction:column}.help a{white-space:normal}}
+
+.arrival{background:#edf3f6;padding:86px 0}.wrap{display:grid;grid-template-columns:.72fr 1fr;gap:30px 50px}.intro{display:block;margin:0;align-self:start}.progress{margin-top:25px;background:transparent;padding:0;border-radius:0}.progress progress{accent-color:#167980}.list{grid-template-columns:1fr;gap:0;background:#fff}.list li{border:0;border-bottom:1px solid #dce4ea;border-radius:0}.list li:last-child{border-bottom:0}.list label{padding:18px 20px}.list label:has(input:checked){background:#eaf3f5}.help{grid-column:1/-1;border-radius:0;margin:0;background:#102a43}.help a{background:#e67a40;color:#102a43;border-radius:0;font-size:13px;white-space:normal;max-width:380px}.title{font-size:18px}.list input{accent-color:#167980}@media(max-width:760px){.arrival{padding:58px 0}.wrap{grid-template-columns:1fr;gap:20px}.progress{margin-top:18px}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.list li{animation:w2check-in .6s ease both;animation-timeline:view();animation-range:entry 0% cover 24%}}.list label{transition:background .2s ease}}@keyframes w2check-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.arrival{background:#fff;border-top:1px solid #e3eaf0}.list{background:#f2f5f7;border:1px solid #e3eaf0}.help{background:#f2f5f7;color:#102a43;border-left:4px solid #167980}.help a{background:#102a43;color:#fff}
+</style>
+
+
+

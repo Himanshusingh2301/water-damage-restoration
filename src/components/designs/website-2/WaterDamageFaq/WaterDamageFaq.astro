@@ -1,0 +1,43 @@
+---
+const questions = [
+  {
+    question: 'Who should I call first—a plumber or a water damage restoration company?',
+    answer: "Shut off your water and call both right away. A plumber fixes the broken pipe, while Sam's Water Damage Restorations extracts standing water and starts structural drying immediately—coordinating directly with your plumber so moisture doesn't sit and trigger mold.",
+  },
+  {
+    question: "How fast can Sam's Water Damage Restorations arrive in Atlanta?",
+    answer: 'Our local crews target ~60-minute arrival across ITP and Metro Atlanta (Fulton, DeKalb, Cobb, and Gwinnett) 24/7. During city-wide severe storms with heavy call volume, arrival typically runs 90–120 minutes, and our live dispatcher gives you an honest ETA upfront.',
+  },
+  {
+    question: 'How long does water damage drying and restoration take?',
+    answer: 'Active structural drying typically takes 3 to 5 days, though peak Atlanta summer humidity or dense hardwood and plaster can add 1 to 2 days. If drywall, trim, or flooring needs replacement, rebuild timelines usually run 1 to 4 weeks depending on materials and adjuster approval.',
+  },
+  {
+    question: 'How quickly can repairs start after my home is dry?',
+    answer: 'We send your documented scope and moisture clearance directly to our vetted, Georgia-licensed rebuild partners while drying wraps up—so material ordering and scheduling start without weeks of waiting between contractors.',
+  },
+  {
+    question: 'Can I stay in my Atlanta home while drying equipment is running?',
+    answer: 'In most clean-water (Category 1) losses, yes—though commercial dehumidifiers and air movers are loud and warm. For Category 3 sewage backups, heavy mold containment, or whole-home flooding, we recommend staying elsewhere until containment and sanitization clear.',
+  },
+  {
+    question: 'Will I owe extra money if my insurance company disputes the estimate?',
+    answer: 'We prevent surprise gaps by showing live moisture readings, writing itemized scopes adjusters recognize, and reviewing your policy coverage before tear-out begins. On covered claims within your policy limits, you pay your deductible—and we flag any mold or sewer caps upfront.',
+  },
+  {
+    question: 'Do you handle both residential homes and commercial buildings in Atlanta?',
+    answer: 'Yes. We dispatch 24/7 for single-family homes, historic bungalows, condos, HOAs, offices, retail spaces, and multi-unit properties across Metro Atlanta—minimizing business interruption and tenant downtime.',
+  },
+];
+---
+<section class="faq" id="water-damage-faq" aria-labelledby="faq-title"><div class="wrap"><header><h2 id="faq-title">Frequently Asked Questions About Water Damage Restoration in Atlanta</h2><span class="accent" aria-hidden="true"></span></header><div class="questions">{questions.map((item,index) => <details open={index===0}><summary><h3>{item.question}</h3><span class="toggle" aria-hidden="true"></span></summary><div class="answer"><p>{item.answer}</p></div></details>)}</div></div></section>
+<style>
+.faq{background:#fff;padding:82px 0;color:#102a43}.wrap{max-width:1180px;margin:auto;padding:0 26px;display:grid;grid-template-columns:.66fr 1fr;gap:50px;align-items:start}.faq h2{font-size:clamp(31px,4vw,46px);line-height:1.15;letter-spacing:-.04em;margin:0;font-weight:800}.accent{display:block;width:65px;height:5px;background:#e67a40;margin-top:22px}.questions{border-top:1px solid #dce4ea}.questions details{border-bottom:1px solid #dce4ea}.questions summary{display:flex;gap:20px;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;padding:22px 0}.questions summary::-webkit-details-marker{display:none}.questions h3{margin:0;font-size:17px;font-weight:800;line-height:1.4}.questions details[open] h3{color:#167980}.toggle{flex:0 0 30px;width:30px;height:30px;display:block;position:relative;border-radius:50%;background:#edf3f6}.toggle:before,.toggle:after{content:'';display:block;width:12px;height:2px;background:#167980;position:absolute;top:14px;left:9px}.toggle:after{transform:rotate(90deg)}details[open] .toggle:after{display:none}.answer p{font-size:14px;line-height:1.75;margin:0 45px 22px 0;color:#486581}@media(max-width:760px){.faq{padding:55px 0}.wrap{grid-template-columns:1fr;gap:25px}.questions summary{padding:18px 0}.answer p{margin-right:0}}
+
+.faq{padding:92px 0}.wrap{gap:58px}.questions{border-top-color:#cadce5}.questions summary{padding:23px 0}.questions .toggle{border-radius:0;background:#edf3f6}.questions details[open] .toggle{background:#102a43}.questions details[open] .toggle:before{background:#fff}.faq .accent{background:#e67a40}.questions summary:hover h3{color:#167980}@media(min-width:761px){.faq header{position:sticky;top:30px}}@media(max-width:760px){.faq{padding:58px 0}.wrap{gap:24px}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.questions details{animation:w2faq-in .65s ease both;animation-timeline:view();animation-range:entry 0% cover 24%}}.answer{animation:w2faq-answer .22s ease both}}@keyframes w2faq-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes w2faq-answer{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.faq{background:#fff;border-top:1px solid #e3eaf0}
+</style>
+
+
+

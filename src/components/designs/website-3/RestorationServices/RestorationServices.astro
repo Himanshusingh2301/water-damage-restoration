@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import extractionImage from './images/water-extraction.webp';
+import dryingImage from './images/structural-drying.webp';
+import basementImage from './images/basement-sump.webp';
+import burstImage from './images/burst-pipe.webp';
+import stormImage from './images/storm-water.webp';
+import sewageImage from './images/sewage-cleanup.webp';
+import moldImage from './images/mold-prevention.webp';
+import commercialImage from './images/commercial-restoration.webp';
+import rebuildImage from './images/rebuild-coordination.webp';
+
+const services = [
+  { id: 'water-extraction', title: '24/7 Emergency Water Extraction', text: 'Standing water spreading across your floors? Our truck-mounted pumps pull bulk water out fast—stopping cabinet swelling, subfloor saturation, and secondary mold before they multiply.', link: 'Emergency water extraction in Atlanta', image: extractionImage, alt: 'Industrial floor extraction wand removing water from hardwood flooring', badges: ['Stops Swelling & Mold', 'Truck-Mounted Pumps', 'No Blank-Check Contracts'] },
+  { id: 'structural-drying', title: 'Structural, Ceiling & Hardwood Drying', text: 'Water stains on ceilings or cupping hardwood? Commercial dehumidifiers, cavity drying, and daily moisture checks dry hidden framing—not just the painted surface.', link: 'Structural drying and dehumidification', image: dryingImage, alt: 'Professional air movers and dehumidifier drying a room with removed baseboards' },
+  { id: 'basement-crawlspace', title: 'Flooded Basement, Crawl Space & Sump Pump Cleanup', text: 'Standing water from a failed sump pump or Georgia red-clay seepage? We pump it out, pull soaked insulation, and dry joists before floors sag.', link: 'Atlanta basement and crawl space water removal', image: basementImage, alt: 'Technician servicing a sump pump in a flooded basement' },
+  { id: 'burst-pipe-cleanup', title: 'Burst Pipe, Water Heater & Appliance Overflow Cleanup', text: 'Ruptured supply line, failed water heater, or overflowing toilet or washer? We extract water and dry wall cavities immediately while coordinating directly with your plumber.', link: 'Burst pipe water damage cleanup', image: burstImage, alt: 'Technician examining a damaged supply pipe near a water heater' },
+  { id: 'storm-cleanup', title: 'Storm, Roof Leak & Flash Flood Cleanup', text: 'Heavy Atlanta thunderstorms or wind-driven rain pouring inside? We remove intruded water fast and stabilize wet ceilings, walls, and flooring to prevent structural rot.', link: 'Storm and flood damage cleanup in Atlanta', image: stormImage, alt: 'Rainwater entering a home near a storm-damaged window' },
+  { id: 'sewage-cleanup', title: 'Sewage Backup & Category 3 Cleanup', text: 'Mainline backup or contaminated black water? We seal off the zone, remove unsafe porous materials, apply EPA-registered disinfectants, and eliminate lingering odors.', link: 'Sewage backup cleanup in Atlanta', image: sewageImage, alt: 'Cleanup worker in protective gear inside a contained wet room' },
+  { id: 'mold-prevention', title: 'Mold Prevention & Antimicrobial Treatment', text: 'Worried about musty smells in Atlanta’s humidity? We apply targeted antimicrobial treatment inside the critical 24–48 hour window to stop mold before colonies spread.', link: 'Mold remediation in Atlanta', image: moldImage, alt: 'Restoration specialist checking moisture in an exposed wall cavity' },
+  { id: 'commercial-restoration', title: 'Commercial Water Damage Restoration', text: 'Water shutting down your Atlanta office, retail space, apartment, or HOA? Rapid-response crews extract, dry, and document losses cleanly to minimize tenant and business downtime.', link: 'Commercial water damage restoration in Atlanta', image: commercialImage, alt: 'Professional drying equipment in a commercial office corridor' },
+  { id: 'rebuild-coordination', title: 'Licensed Rebuild Coordination', text: 'Need drywall, flooring, or trim replaced once framing is verified dry? We coordinate a seamless handoff to vetted, state-licensed Georgia contractors using your documented scope.', link: 'Water damage reconstruction in Atlanta', image: rebuildImage, alt: 'Homeowner and contractor reviewing a restoration scope together' },
+];
+---
+<section class="section" id="restoration-services" aria-labelledby="services-title">
+  <div class="wrap service-directory">
+    <header class="service-heading"><h2 id="services-title">Emergency Water Restoration Services in Atlanta</h2>
+      <div class="dispatch-note"><strong>Standing water right now? Call for immediate local dispatch.</strong><a class="cta" href="#moisture-check">Call (404) XXX-XXXX <span aria-hidden="true">&#8594;</span></a></div>
+    </header>
+    <div class="directory">
+      {services.map(service => <article class="service-row reveal" id={service.id}>
+        <figure><Image src={service.image} alt={service.alt} widths={[240,480,720]} sizes="(max-width:580px) 86vw, 18vw" loading="lazy"/></figure>
+        <div class="information"><h3>{service.title}</h3><p>{service.text}</p>
+        {service.badges&&<ul class="benefits">{service.badges.map(badge=><li>{badge}</li>)}</ul>}
+        <p class="service-link">{service.link}</p></div>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .service-directory{display:grid;grid-template-columns:.58fr 1.42fr;gap:clamp(34px,6vw,86px);align-items:start;}
+  .service-heading{position:sticky;top:24px;padding-top:22px;border-top:3px solid #193e35;}
+  .service-heading h2{font-size:clamp(33px,3.5vw,48px);text-wrap:initial;}
+  .dispatch-note{margin-top:34px;padding:19px 0;border-top:1px solid #c4cfc1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:15px;line-height:1.6;}
+  .service-row{display:grid;grid-template-columns:minmax(130px,.75fr) minmax(0,1.85fr);align-items:start;gap:23px;padding:24px 0;border-top:1px solid #c4cfc1;}
+  .service-row:first-child{padding-top:0;border-top:0;}
+  .service-row:last-child{border-bottom:1px solid #c4cfc1;}
+  .service-row figure{aspect-ratio:1.25;min-height:142px;}
+  .information h3{font-size:20px;}
+  .information p{font-size:14px;line-height:1.7;}
+  .information .service-link{font-size:12px;font-weight:750;color:#a84e2e;margin-top:10px;}
+  .benefits{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:5px 11px;color:#475a50;font-size:11px;font-weight:650;}
+  .benefits li{border-left:2px solid #a84e2e;padding-left:7px;}
+  @media(max-width:950px){.service-directory{grid-template-columns:1fr;gap:25px}.service-heading{position:static;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.service-heading h2{margin-bottom:0}.dispatch-note{margin:0;padding:0;border:0;}}
+  @media(max-width:580px){.service-heading{grid-template-columns:1fr}.service-row{grid-template-columns:1fr;gap:16px}.service-row figure{aspect-ratio:2/1}.dispatch-note{padding-bottom:10px;}.information h3{font-size:20px;}}
+
+</style>

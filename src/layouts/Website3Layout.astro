@@ -1,0 +1,34 @@
+---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+
+const { title, description, indexable = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={indexable ? 'index, follow' : 'noindex, follow'} />
+    <meta name="theme-color" content="#193e35" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; min-width: 320px; font-family: 'Plus Jakarta Sans', sans-serif; color: #193e35; background: #faf9f5; }
+  img { max-width: 100%; }
+  a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #a84e2e; outline-offset: 4px; }
+  ::selection { background: #d5e5cf; color: #193e35; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+

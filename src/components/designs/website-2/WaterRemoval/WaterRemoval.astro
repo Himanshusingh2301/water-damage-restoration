@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import inspectionImage from './images/moisture-inspection.png';
+---
+<section class="removal" id="water-removal" aria-labelledby="removal-title"><div class="wrap"><figure><Image src={inspectionImage} alt="Water damage specialist using a moisture meter to inspect plumbing and hidden moisture" widths={[640,900,1200]} sizes="(max-width: 760px) 100vw, 51vw" loading="lazy" /></figure><div class="copy"><h2 id="removal-title">Fast Water Removal.<br/><span>Zero Guesswork.</span><br/>Zero Surprise Bills.</h2><p>When water hits your home or business, a live Atlanta dispatcher routes a certified crew right away. On site, we map hidden moisture, hand you a clear written scope before cutting, and dry salvageable walls and floors in place.</p></div></div></section>
+<style>
+.removal{background:#f2f5f7;padding:90px 0;color:#102a43}.wrap{max-width:1180px;margin:auto;padding:0 28px;display:grid;grid-template-columns:1fr .85fr;gap:clamp(36px,6vw,84px);align-items:center}.removal figure{margin:0;height:420px;position:relative;overflow:hidden;box-shadow:10px 10px 0 #dce7ec}.removal figure img{width:100%;height:100%;object-fit:cover;display:block}.copy{border-left:4px solid #167980;padding:8px 0 8px 26px}.removal h2{font-size:clamp(33px,3.8vw,49px);line-height:1.12;font-weight:800;letter-spacing:-.04em;margin:0 0 22px}.removal h2 span{color:#167980}.removal p{font-size:16px;line-height:1.8;color:#334e68;margin:0}@media(max-width:760px){.removal{padding:56px 0}.wrap{grid-template-columns:1fr;gap:40px}.removal figure{height:320px}.copy{padding-left:18px}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.removal figure{animation:removal-image .8s ease both;animation-timeline:view();animation-range:entry 0% cover 27%}.copy{animation:removal-copy .8s ease both;animation-timeline:view();animation-range:entry 0% cover 25%}}}@keyframes removal-image{from{opacity:.15;clip-path:inset(0 12% 0 0)}to{opacity:1;clip-path:inset(0)}}@keyframes removal-copy{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+.removal{background:#fff;border-top:1px solid #e3eaf0}
+</style>
+

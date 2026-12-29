@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import historicImage from './images/historic-home.webp';
+import condoImage from './images/condo-office.webp';
+import clayImage from './images/atlanta-red-clay.webp';
+import suburbanImage from './images/suburban-pipes.webp';
+
+const patterns = [
+  { title: 'Historic Intown Homes (Virginia-Highland, Grant Park, Inman Park, Kirkwood, Decatur)', text: 'Pre-1978 bungalows with vented crawl spaces, original heart-pine floors, and plaster walls—requiring careful in-place drying and checks for suspected lead or asbestos before cutting.', image: historicImage, alt: 'Historic Atlanta craftsman bungalow on a tree-lined street' },
+  { title: 'Buckhead & Midtown Condos, Townhomes & Offices', text: 'Multi-story supply-line risers and upstairs appliance leaks that travel across shared walls and commercial suites, needing fast containment to limit multi-unit claims.', image: condoImage, alt: 'Contemporary Atlanta condominium and office buildings' },
+  { title: 'Finished Basements & Creek Corridors (Brookhaven, East Cobb, Peachtree Creek, Proctor Creek)', text: 'Dense Georgia red clay holds storm runoff against block foundations and overwhelms aging sump pumps during heavy rain.', image: clayImage, alt: 'Georgia red clay and storm runoff near a home foundation' },
+  { title: 'North & West Metro Suburbs (Sandy Springs, Marietta, Alpharetta, Dunwoody, Smyrna)', text: 'Uninsulated attic and crawl space water lines prone to sudden winter freeze bursts, plus aging water heaters in upper-floor closets.', image: suburbanImage, alt: 'North Atlanta suburban ranch home with mature trees' },
+];
+
+const standards = [
+  { title: 'IICRC S500 & S520 Standards', text: 'Crews follow recognized water-drying and mold-containment protocols so your restoration holds up to adjuster review.' },
+  { title: 'Pre-1978 Lead & Asbestos Safety', text: 'For work that disturbs painted surfaces in pre-1978 homes, we use EPA Lead-Safe (RRP) practices. When suspected asbestos-containing materials may be disturbed, we coordinate accredited testing before demolition.' },
+  { title: 'Clean Containment & Furniture Protection', text: 'We seal off unaffected rooms with poly sheeting, protect salvageable furniture, and keep work zones clean during tear-out.' },
+  { title: 'Category 3 Contaminated-Water Safety', text: 'Sewage and storm-flood jobs use sealed containment, protective gear, and EPA-registered disinfectants.' },
+  { title: 'Georgia-Licensed Rebuild Coordination', text: 'Georgia requires a license for covered residential and commercial general contractor work. Our vetted Georgia-licensed rebuild partners coordinate compliant build-back; qualifying residential contracts over $2,500 also require a written warranty.' },
+];
+---
+<section class="section" id="atlanta-field-guide" aria-labelledby="field-title">
+ <div class="wrap">
+   <h2 id="field-title">Built for Atlanta Homes, Red Clay &amp; Georgia Safety Rules</h2>
+   <h3 class="sub">Common Water Damage Patterns Across Atlanta Neighborhoods</h3>
+   <div class="field-magazine">
+     {patterns.map((pattern,index)=><article class:list={['pattern','reveal',{feature:index===0}]}><figure><Image src={pattern.image} alt={pattern.alt} widths={[360,600,900]} sizes="(max-width:760px) 100vw, 42vw" loading="lazy"/></figure><div><h4>{pattern.title}</h4><p>{pattern.text}</p></div></article>)}
+   </div>
+   <div class="standards">
+     <h3>Certifications &amp; Georgia Compliance That Protect Your Property</h3>
+     <dl>{standards.map(standard=><div class="standard reveal"><dt>{standard.title}</dt><dd>{standard.text}</dd></div>)}</dl>
+   </div>
+ </div>
+</section>
+
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .sub{margin-bottom:24px;}
+  .field-magazine{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:repeat(3,auto);gap:16px 32px;}
+  .pattern{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:start;border-bottom:1px solid #c4cfc1;padding-bottom:16px;}
+  .pattern figure{height:100%;min-height:130px;}.pattern h4{font-size:15px;}.pattern p{font-size:13px;line-height:1.7;}
+  .pattern.feature{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;gap:17px;padding:0 0 19px;}
+  .pattern.feature figure{height:clamp(280px,33vw,400px);width:100%;min-height:0;}.pattern.feature h4{font:400 clamp(23px,2.25vw,32px)/1.2 Georgia,serif;letter-spacing:-.035em;}.pattern.feature p{font-size:14px;}
+  .standards{margin-top:46px;border-top:3px solid #193e35;padding-top:25px;display:grid;grid-template-columns:.65fr 1.35fr;gap:32px;}
+  .standards h3{font:400 clamp(25px,2.6vw,36px)/1.1 Georgia,serif;letter-spacing:-.04em;}.standards dl{margin:0;}.standard{padding:15px 0;border-bottom:1px solid #c4cfc1;}.standard:first-child{padding-top:0;}.standard dt{font-weight:800;font-size:15px;line-height:1.4;margin-bottom:6px;}.standard dd{margin:0;color:#475a50;font-size:14px;line-height:1.7;}
+  @media(max-width:880px){.field-magazine{grid-template-columns:1fr;grid-template-rows:auto;gap:18px}.pattern.feature{grid-row:auto;grid-column:1}.pattern.feature figure{height:310px;}.standards{grid-template-columns:1fr;gap:14px;}}
+  @media(max-width:460px){.pattern{grid-template-columns:105px 1fr;gap:12px}.pattern figure{min-height:110px}.pattern.feature figure{height:240px;}.pattern p{font-size:13px;}}
+
+</style>

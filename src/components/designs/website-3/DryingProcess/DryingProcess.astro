@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import inspectImage from './images/inspect.webp';
+import extractImage from './images/extract.webp';
+import dryImage from './images/dry.webp';
+import rebuildImage from './images/rebuild.webp';
+
+const steps = [
+  { number: '01', title: 'Inspect & Map', time: 'First 60–90 Min', text: 'We locate the source and scan behind walls and under floors with thermal cameras and moisture meters, so we only open what is truly wet.', image: inspectImage, alt: 'Specialist mapping moisture on a drywall surface' },
+  { number: '02', title: 'Fast Water Removal', time: 'Hours 1–4', text: 'Truck-mounted pumps clear standing water fast—pulling far more volume per minute than rental wet vacs so moisture stops spreading.', image: extractImage, alt: 'Worker removing water with an industrial extraction wand' },
+  { number: '03', title: 'Verified Structural Drying', time: '3–5 Days', text: 'Commercial LGR dehumidifiers dry framing behind baseboards—not just painted surfaces—sized accurately to keep drying fast and power usage low, with daily text updates until framing hits dry standard.', image: dryImage, alt: 'Commercial air movers and dehumidifiers drying exposed wall framing' },
+  { number: '04', title: 'Sanitize, Final Proof & Rebuild Handoff', time: '', text: 'We run HEPA air scrubbers on dirty-water jobs, hand you a written copy of your final dry-standard readings before gear leaves, and coordinate vetted, Georgia-licensed rebuild contractors.', image: rebuildImage, alt: 'Homeowner and technician reviewing the completed restoration work' },
+];
+---
+<section class="section" id="drying-process" aria-labelledby="process-title" data-process-viewer>
+  <div class="wrap">
+    <header class="process-header"><h2 id="process-title">How We Dry Your Property (4 Clear Steps)</h2><p>Every job follows IICRC S500 standards-so hidden framing dries completely and your insurance claim holds up.</p></header>
+    <div class="process-viewer">
+      <div class="step-menu" hidden aria-label="Choose a restoration step">{steps.map((step,index)=><button type="button" data-step={index} aria-controls={'process-panel-'+String(index)} aria-pressed={index===0}><span class="step-number">{step.number}</span><span class="step-label"><strong>{step.title}</strong>{step.time&&<small>{step.time}</small>}</span><span class="arrow" aria-hidden="true">&#8594;</span></button>)}</div>
+      <div class="process-panels">{steps.map((step,index)=><article class="process-panel" id={'process-panel-'+String(index)} data-panel={index}><figure><Image src={step.image} alt={step.alt} widths={[480,720,900]} sizes="(max-width:760px) 100vw, 48vw" loading="lazy"/></figure><div class="panel-copy"><span class="panel-number" aria-hidden="true">{step.number}</span><div><h3>{step.title}</h3>{step.time&&<p class="time">{step.time}</p>}<p>{step.text}</p></div></div></article>)}</div>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-process-viewer]').forEach(section=>{
+ const viewer=section.querySelector<HTMLElement>('.process-viewer');
+ const menu=section.querySelector<HTMLElement>('.step-menu');
+ const buttons=Array.from(section.querySelectorAll<HTMLButtonElement>('[data-step]'));
+ const panels=Array.from(section.querySelectorAll<HTMLElement>('[data-panel]'));
+ if(!viewer||!menu||!buttons.length||buttons.length!==panels.length)return;
+ const activate=(index:number)=>{buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));panels.forEach((panel,i)=>panel.hidden=i!==index);};
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>activate(i)));
+ menu.hidden=false;viewer.dataset.enhanced='';activate(0);
+});
+</script>
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .process-header{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:end;margin-bottom:30px;}.process-header h2{margin:0;}
+  .process-viewer[data-enhanced]{display:grid;grid-template-columns:.64fr 1.36fr;gap:0;border:1px solid #c6d1c3;align-items:stretch;}
+  .step-menu:not([hidden]){display:flex;flex-direction:column;border-right:1px solid #c6d1c3;background:#e9eee5;}
+  .step-menu button{display:grid;grid-template-columns:36px 1fr 16px;gap:12px;align-items:center;flex:1;padding:20px 19px;border:0;border-bottom:1px solid #c6d1c3;background:transparent;text-align:left;color:#193e35;font:inherit;cursor:pointer;min-height:90px;transition:background .25s,color .25s;}
+  .step-menu button:last-child{border-bottom:0;}.step-menu button[aria-pressed=true]{background:#193e35;color:#faf9f5;}.step-menu button:focus-visible{outline:3px solid #a84e2e;outline-offset:-4px;}
+  .step-number{font:400 23px/1 Georgia,serif;letter-spacing:-.05em;color:#a84e2e;}.step-menu button[aria-pressed=true] .step-number{color:#e5b58f;}
+  .step-label strong{display:block;font-size:14px;line-height:1.35;}.step-label small{display:block;margin-top:6px;font-size:12px;opacity:.85;}.arrow{font-size:17px;opacity:0;transition:opacity .2s;}.step-menu button[aria-pressed=true] .arrow,.step-menu button:hover .arrow{opacity:1;}
+  .process-panels{min-width:0;}.process-panel{border-bottom:1px solid #c6d1c3;}.process-panel[hidden]{display:none;}
+  .process-panel figure{height:clamp(230px,29vw,365px);}
+  .panel-copy{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:25px 27px;}
+  .panel-number{font:400 50px/1 Georgia,serif;color:#a84e2e;letter-spacing:-.04em;}
+  .panel-copy h3{font-size:22px;}.panel-copy p{font-size:14px;line-height:1.7;}.panel-copy .time{font-size:12px;font-weight:750;color:#a84e2e;margin-bottom:7px;}
+  @media(prefers-reduced-motion:no-preference){.process-viewer[data-enhanced] .process-panel:not([hidden]){animation:process-in .3s ease both;}@keyframes process-in{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}}
+  @media(max-width:760px){.process-header{grid-template-columns:1fr;gap:12px}.process-viewer[data-enhanced]{grid-template-columns:1fr}.step-menu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid #c6d1c3}.step-menu button{min-height:74px;padding:12px;grid-template-columns:25px 1fr;gap:8px}.step-menu button:nth-child(odd){border-right:1px solid #c6d1c3}.step-menu button:nth-last-child(-n+2){border-bottom:0}.step-menu .arrow{display:none}.step-number{font-size:19px}.step-label strong{font-size:12px}.panel-copy{padding:20px;gap:14px}.panel-number{font-size:37px;}.process-panel figure{height:235px;}}
+
+</style>

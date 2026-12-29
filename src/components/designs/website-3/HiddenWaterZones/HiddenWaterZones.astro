@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import inspectionImage from './images/hidden-moisture-inspection.webp';
+
+const symptoms = ['Musty Odors', 'Ceiling Brown Rings', 'Soft or Squeaking Floors', 'Sudden Water-Bill Spikes'];
+const zones = [
+  { title: 'Attics & Upstairs Ceilings', text: 'Roof leaks, overflowing HVAC condensate pans, and upstairs shower valves pool above drywall until discoloration or sagging appear.' },
+  { title: 'Wall Cavities & Baseboards', text: 'Pinhole supply-line leaks wick silently behind paint—showing up as bubbling latex, swollen trim, or warm/cool patches on walls.' },
+  { title: 'Hardwood & Subfloor Layers', text: 'Moisture trapped beneath tongue-and-groove heart pine or engineered wood causes cupping, crowning, or warped boards weeks later.' },
+  { title: 'Finished Basements', text: 'Heavy Atlanta rain drives groundwater pressure through foundation cracks and block walls behind finished drywall and carpet padding.' },
+  { title: 'Vented Crawl Spaces', text: 'Burst winter pipes, sweating ductwork, and sloped-yard runoff soak fiberglass insulation and floor joists beneath Atlanta ranch homes and bungalows.' },
+  { title: 'Multi-Unit Risers & Shared Walls', text: 'In Buckhead and Midtown condos, townhomes, or offices, a single supply failure travels vertically across multiple units before anyone spots it.' },
+];
+---
+<section class="section" id="hidden-water-zones" aria-labelledby="hidden-title">
+  <div class="wrap">
+    <header class="hidden-header"><h2 id="hidden-title">Signs of Hidden Water Damage &amp; Where It Hides in Atlanta Properties</h2><p>No standing puddle doesn't mean your property is dry-water follows gravity and framing paths out of sight.</p></header>
+    <ul class="symptoms" aria-label="Signs of hidden water damage">{symptoms.map(symptom=><li><span aria-hidden="true"></span>{symptom}</li>)}</ul>
+    <h3 class="zone-title">6 Common Hidden Water Zones in Atlanta Homes &amp; Buildings</h3>
+    <div class="zone-layout">
+      <figure class="inspection reveal"><Image src={inspectionImage} alt={"Technician using a thermal camera to inspect an upper wall and ceiling"} widths={[360,600,900]} sizes="(max-width:760px) 100vw, 30vw" loading="lazy"/><figcaption>Moisture can travel beyond the visible stain.</figcaption></figure>
+      {zones.map((zone,index)=><article class:list={['zone','reveal',index<3?'left':'right']} style={'--row:'+String(index%3+1)}><h4>{zone.title}</h4><p>{zone.text}</p></article>)}
+    </div>
+    <div class="bottom"><strong>Spot a ceiling stain, musty smell, or sudden water-bill jump?</strong><a class="cta" href="#moisture-check">Call (404) XXX-XXXX to schedule a free thermal moisture scan <span aria-hidden="true">&#8594;</span></a></div>
+  </div>
+</section>
+
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .hidden-header{max-width:850px;margin-bottom:25px;}
+  .symptoms{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px 25px;padding:17px 0;margin:0 0 36px;border-block:1px solid #cbd5c7;list-style:none;}
+  .symptoms li{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;}
+  .symptoms li span{height:7px;width:7px;background:#a84e2e;transform:rotate(45deg);}
+  .zone-title{font-size:23px;margin-bottom:22px;}
+  .zone-layout{display:grid;grid-template-columns:1fr 1.28fr 1fr;grid-template-rows:repeat(3,auto);gap:0 22px;align-items:stretch;}
+  .inspection{grid-column:2;grid-row:1/4;position:relative;min-height:430px;align-self:stretch;}
+  .inspection :global(img){height:100%;position:absolute;inset:0;object-position:58% center;}
+  .inspection figcaption{position:absolute;bottom:0;left:0;right:0;color:#fff;background:#193e35de;padding:14px 15px;font-size:12px;line-height:1.45;}
+  .zone{grid-row:var(--row);padding:16px 0;border-top:1px solid #b8c8b7;position:relative;align-self:start;}
+  .zone.left{grid-column:1;text-align:right;}.zone.right{grid-column:3;}
+  .zone h4{font-size:16px;}.zone p{font-size:13px;line-height:1.7;}
+  .bottom{margin-top:28px;padding:18px 0;border-block:1px solid #cbd5c7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:14px;}
+  @media(max-width:900px){.zone-layout{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:12px 20px}.inspection{grid-column:1/-1;grid-row:auto;height:270px;min-height:0}.zone.left,.zone.right{grid-column:auto;grid-row:auto;text-align:left;}}
+  @media(max-width:560px){.zone-layout{grid-template-columns:1fr}.inspection{grid-column:1;}.symptoms{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.zone{padding:13px 0;}}
+
+</style>

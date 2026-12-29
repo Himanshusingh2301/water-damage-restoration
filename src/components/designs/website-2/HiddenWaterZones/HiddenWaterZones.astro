@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import inspectionImage from './images/hidden-moisture-inspection.png';
+
+const symptoms = ['Musty Odors', 'Ceiling Brown Rings', 'Soft or Squeaking Floors', 'Sudden Water-Bill Spikes'];
+const zones = [
+  { title: 'Attics & Upstairs Ceilings', text: 'Roof leaks, overflowing HVAC condensate pans, and upstairs shower valves pool above drywall until discoloration or sagging appear.' },
+  { title: 'Wall Cavities & Baseboards', text: 'Pinhole supply-line leaks wick silently behind paint—showing up as bubbling latex, swollen trim, or warm/cool patches on walls.' },
+  { title: 'Hardwood & Subfloor Layers', text: 'Moisture trapped beneath tongue-and-groove heart pine or engineered wood causes cupping, crowning, or warped boards weeks later.' },
+  { title: 'Finished Basements', text: 'Heavy Atlanta rain drives groundwater pressure through foundation cracks and block walls behind finished drywall and carpet padding.' },
+  { title: 'Vented Crawl Spaces', text: 'Burst winter pipes, sweating ductwork, and sloped-yard runoff soak fiberglass insulation and floor joists beneath Atlanta ranch homes and bungalows.' },
+  { title: 'Multi-Unit Risers & Shared Walls', text: 'In Buckhead and Midtown condos, townhomes, or offices, a single supply failure travels vertically across multiple units before anyone spots it.' },
+];
+---
+<section class="hidden" id="hidden-water-zones" aria-labelledby="hidden-title"><div class="wrap">
+  <header><h2 id="hidden-title">Signs of Hidden Water Damage &amp; Where It Hides in Atlanta Properties</h2><p>No standing puddle doesn't mean your property is dry-water follows gravity and framing paths out of sight.</p></header>
+  <ul class="symptoms" aria-label="Signs of hidden water damage">{symptoms.map(symptom => <li><span aria-hidden="true">!</span>{symptom}</li>)}</ul>
+  <div class="layout">
+    <figure><Image src={inspectionImage} alt="Technician scanning a wall and floor for hidden moisture" widths={[640,900,1200]} sizes="(max-width: 760px) 100vw, 46vw" loading="lazy"/><figcaption>Moisture can travel beyond the visible stain.</figcaption></figure>
+    <div class="directory"><h3>6 Common Hidden Water Zones in Atlanta Homes &amp; Buildings</h3><div class="zones">{zones.map((zone,index) => <article><span class="num">{String(index+1).padStart(2,'0')}</span><div><h4>{zone.title}</h4><p>{zone.text}</p></div></article>)}</div></div>
+  </div>
+  <div class="cta"><strong>Spot a ceiling stain, musty smell, or sudden water-bill jump?</strong><a href="#moisture-check">Call (404) XXX-XXXX to schedule a free thermal moisture scan <span aria-hidden="true">→</span></a></div>
+</div></section>
+<style>
+.hidden{padding:86px 0;background:#fff;color:#102a43}.wrap{max-width:1240px;margin:auto;padding:0 26px}.hidden header{max-width:900px}.hidden h2{font-size:clamp(32px,4vw,50px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:0 0 15px}.hidden header p{font-size:16px;line-height:1.6;color:#486581;margin:0}.symptoms{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:25px 0 36px}.symptoms li{background:#faefdf;color:#65492b;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:0;font-weight:700;font-size:13px}.symptoms li span{color:#b96133;font-weight:800}.layout{display:grid;grid-template-columns:.76fr 1fr;gap:32px;align-items:start}.layout figure{margin:0;overflow:hidden;border-radius:0;background:#102a43;color:#dce7ee}.layout figure img{height:440px;width:100%;object-fit:cover;display:block}.layout figcaption{padding:18px 22px;font-size:13px;font-weight:600;line-height:1.5}.directory h3{font-size:25px;line-height:1.25;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}.zones{display:grid;grid-template-columns:1fr 1fr;gap:16px}.zones article{padding:15px 16px;border:1px solid #dce4ea;border-radius:0;display:flex;gap:11px}.num{font-size:12px;color:#167980;font-weight:800;line-height:1.5}.zones h4{margin:0 0 8px;font-weight:800;font-size:15px;line-height:1.3}.zones p{font-size:12px;line-height:1.65;color:#486581;margin:0}.cta{background:#edf3f6;margin-top:26px;padding:20px 24px;border-radius:0;display:flex;gap:20px;justify-content:space-between;align-items:center;font-size:14px}.cta a{color:#167980;font-weight:800;text-decoration:none;display:flex;gap:10px;align-items:center}.cta a:hover{text-decoration:underline}@media(max-width:1000px){.layout{grid-template-columns:1fr}.layout figure img{height:320px}}@media(max-width:600px){.hidden{padding:55px 0}.zones{grid-template-columns:1fr}.cta{flex-direction:column;align-items:flex-start}}
+
+.hidden{padding:92px 0}.symptoms{border-top:1px solid #dce4ea;border-bottom:1px solid #dce4ea;gap:0;justify-content:space-between}.symptoms li{padding:14px 18px;background:transparent;border-radius:0;color:#334e68;flex:1;justify-content:center;border-right:1px solid #dce4ea}.symptoms li:last-child{border-right:0}.symptoms li span{color:#c26d3f}.layout{grid-template-columns:.76fr 1fr;gap:40px}.layout figure{border-radius:0}.layout figure img{height:440px}.zones{gap:0 22px}.zones article{border:0;border-bottom:1px solid #dce4ea;border-radius:0;padding:20px 0;gap:12px}.zones .num{color:#167980;font-weight:800}.cta{border-radius:0;border-left:4px solid #167980}.cta a{color:#102a43}@media(max-width:1000px){.layout{grid-template-columns:1fr}.layout figure img{height:320px}}@media(max-width:600px){.symptoms li{flex:0 0 50%;justify-content:flex-start}.symptoms li:nth-child(2){border-right:0}.zones{grid-template-columns:1fr}.hidden{padding:58px 0}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.zones article{animation:w2zone-in .65s ease both;animation-timeline:view();animation-range:entry 0% cover 22%}.layout figure{animation:w2zone-photo .85s ease both;animation-timeline:view();animation-range:entry 0% cover 28%}}}@keyframes w2zone-in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}@keyframes w2zone-photo{from{clip-path:inset(0 0 8% 0);opacity:.55}to{clip-path:inset(0);opacity:1}}
+
+.hidden{background:#fff;border-top:1px solid #e3eaf0}
+</style>
+
+
+

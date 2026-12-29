@@ -1,0 +1,40 @@
+---
+import coverageIllustration from './images/atlanta-coverage.svg';
+
+const areas = [
+  {
+    id: 'atlanta-itp',
+    number: '01',
+    title: 'Intown Atlanta (ITP)',
+    places: 'Midtown, Buckhead, Virginia-Highland, Grant Park, Inman Park, Old Fourth Ward, East Point, Decatur',
+  },
+  {
+    id: 'fulton-dekalb',
+    number: '02',
+    title: 'Fulton & DeKalb Counties',
+    places: 'Sandy Springs, Brookhaven, Dunwoody, Roswell, Alpharetta, Tucker, Chamblee',
+  },
+  {
+    id: 'cobb-gwinnett',
+    number: '03',
+    title: 'Cobb & Gwinnett Counties',
+    places: 'Marietta, East Cobb, Smyrna, Vinings, Norcross, Peachtree Corners, Duluth, Lawrenceville',
+  },
+];
+---
+<section class="coverage" id="coverage" aria-labelledby="coverage-title"><div class="wrap">
+  <header><h2 id="coverage-title">Serving Atlanta (ITP) &amp; Metro Atlanta <span>24/7</span></h2></header>
+  <div class="coverage-grid"><figure><img src={coverageIllustration.src} alt="Illustrated routes radiating from Atlanta to surrounding Metro communities" loading="lazy" width="680" height="600" /><figcaption>ITP + Metro Atlanta</figcaption></figure>
+  <div class="communities">{areas.map(area => <article id={area.id}><h3>{area.title}</h3><p>{area.places}</p></article>)}</div></div>
+  <div class="reviews"><span aria-hidden="true">“</span><p>Verified Google Business Profile reviews by Atlanta neighborhood and job type will appear here once available.</p></div>
+</div></section>
+<style>
+.coverage{background:#edf3f6;padding:80px 0;color:#102a43}.wrap{max-width:1180px;margin:auto;padding:0 26px}.coverage h2{font-size:clamp(32px,4vw,50px);line-height:1.14;letter-spacing:-.04em;margin:0 0 30px;font-weight:800}.coverage h2 span{color:#167980}.coverage-grid{display:grid;grid-template-columns:.9fr 1fr;align-items:center;gap:40px;background:#fff;border-radius:0;padding:25px}.coverage figure{margin:0;position:relative;background:#f2f5f7;border-radius:0;overflow:hidden}.coverage figure img{width:100%;height:auto;display:block;max-height:430px;object-fit:contain}.coverage figcaption{font-size:12px;color:#486581;padding:13px 18px;border-top:1px solid #dce4ea;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.communities{display:grid;gap:15px}.communities article{padding:17px 0;border-bottom:1px solid #dce4ea}.communities article:last-child{border:0}.communities h3{font-size:18px;margin:0 0 10px;font-weight:800;color:#167980}.communities p{color:#486581;font-size:14px;line-height:1.75;margin:0}.reviews{display:flex;gap:16px;align-items:center;margin-top:20px;padding:17px 22px;border:1px dashed #dce4ea;border-radius:0}.reviews span{font-size:40px;color:#167980;line-height:1}.reviews p{font-size:13px;color:#486581;margin:0;line-height:1.6}@media(max-width:760px){.coverage{padding:55px 0}.coverage-grid{grid-template-columns:1fr;padding:16px;gap:16px}}
+
+.coverage{background:#edf3f6;padding:92px 0}.coverage-grid{grid-template-columns:1fr .95fr;gap:50px;background:transparent;padding:0;border-radius:0}.coverage-grid figure{grid-column:2;grid-row:1;border-radius:0;background:#fff;border:1px solid #dce4ea}.communities{grid-column:1;grid-row:1;gap:0}.communities article{padding:22px 0 22px 17px;border-bottom:1px solid #d3e0e7;border-left:3px solid #167980}.communities article:last-child{border-bottom:0}.communities h3{font-size:20px;color:#102a43}.reviews{border-radius:0;border-style:solid;border-color:#d3e0e7;background:#fff}.reviews span{font-family:Georgia,serif;color:#167980}@media(max-width:760px){.coverage{padding:58px 0}.coverage-grid{grid-template-columns:1fr;gap:22px}.coverage-grid figure,.communities{grid-column:1;grid-row:auto}.communities{order:-1}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.communities article{animation:w2area-in .7s ease both;animation-timeline:view();animation-range:entry 0% cover 24%}.coverage-grid figure{animation:w2map-in .85s ease both;animation-timeline:view();animation-range:entry 0% cover 26%}}}@keyframes w2area-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}@keyframes w2map-in{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+
+.coverage{background:#fff;border-top:1px solid #e3eaf0}.reviews{background:#f2f5f7}
+</style>
+
+
+

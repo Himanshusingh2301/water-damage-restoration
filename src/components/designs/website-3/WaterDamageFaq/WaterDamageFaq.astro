@@ -1,0 +1,64 @@
+---
+const questions = [
+  {
+    question: 'Who should I call first—a plumber or a water damage restoration company?',
+    answer: "Shut off your water and call both right away. A plumber fixes the broken pipe, while Sam's Water Damage Restorations extracts standing water and starts structural drying immediately—coordinating directly with your plumber so moisture doesn't sit and trigger mold.",
+  },
+  {
+    question: "How fast can Sam's Water Damage Restorations arrive in Atlanta?",
+    answer: 'Our local crews target ~60-minute arrival across ITP and Metro Atlanta (Fulton, DeKalb, Cobb, and Gwinnett) 24/7. During city-wide severe storms with heavy call volume, arrival typically runs 90–120 minutes, and our live dispatcher gives you an honest ETA upfront.',
+  },
+  {
+    question: 'How long does water damage drying and restoration take?',
+    answer: 'Active structural drying typically takes 3 to 5 days, though peak Atlanta summer humidity or dense hardwood and plaster can add 1 to 2 days. If drywall, trim, or flooring needs replacement, rebuild timelines usually run 1 to 4 weeks depending on materials and adjuster approval.',
+  },
+  {
+    question: 'How quickly can repairs start after my home is dry?',
+    answer: 'We send your documented scope and moisture clearance directly to our vetted, Georgia-licensed rebuild partners while drying wraps up—so material ordering and scheduling start without weeks of waiting between contractors.',
+  },
+  {
+    question: 'Can I stay in my Atlanta home while drying equipment is running?',
+    answer: 'In most clean-water (Category 1) losses, yes—though commercial dehumidifiers and air movers are loud and warm. For Category 3 sewage backups, heavy mold containment, or whole-home flooding, we recommend staying elsewhere until containment and sanitization clear.',
+  },
+  {
+    question: 'Will I owe extra money if my insurance company disputes the estimate?',
+    answer: 'We prevent surprise gaps by showing live moisture readings, writing itemized scopes adjusters recognize, and reviewing your policy coverage before tear-out begins. On covered claims within your policy limits, you pay your deductible—and we flag any mold or sewer caps upfront.',
+  },
+  {
+    question: 'Do you handle both residential homes and commercial buildings in Atlanta?',
+    answer: 'Yes. We dispatch 24/7 for single-family homes, historic bungalows, condos, HOAs, offices, retail spaces, and multi-unit properties across Metro Atlanta—minimizing business interruption and tenant downtime.',
+  },
+];
+---
+<section class="section" id="water-damage-faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <header><h2 id="faq-title">Frequently Asked Questions About Water Damage Restoration in Atlanta</h2></header>
+    <div class="questions">{questions.map((item,index)=><details open={index===0}><summary><h3>{item.question}</h3><span class="indicator" aria-hidden="true"></span></summary><div class="answer"><p>{item.answer}</p></div></details>)}</div>
+  </div>
+</section>
+
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .faq{max-width:1040px;}.faq header{max-width:790px;margin-bottom:35px;}.questions{border-top:2px solid #193e35;}
+  .questions details{border-bottom:1px solid #c5d0c2;transition:background .2s;}.questions details[open]{background:#e9eee5;}.questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;padding:24px 23px;list-style:none;}.questions summary::-webkit-details-marker{display:none;}
+  .questions h3{font-size:18px;font-weight:750;line-height:1.45;margin:0;max-width:84%;}.indicator{width:30px;height:30px;border:1px solid #a8bca9;display:grid;place-items:center;color:#193e35;flex:0 0 30px;border-radius:50%;font-size:22px;line-height:1;transition:background .2s;}.indicator:before{content:'+';}.questions details[open] .indicator{background:#193e35;color:#fff;border-color:#193e35;}.questions details[open] .indicator:before{content:'−';}
+  .answer{display:grid;grid-template-columns:.1fr 1fr;gap:16px;padding:0 23px 23px;}.answer:before{content:'';display:block;width:32px;margin-top:13px;height:1px;background:#a84e2e;}.answer p{max-width:790px;font-size:15px;}
+  @media(max-width:650px){.faq header{margin-bottom:24px}.questions summary{padding:19px 14px}.questions h3{font-size:16px}.answer{padding:0 14px 17px;grid-template-columns:1fr;gap:9px}.answer p{font-size:14px;}.answer:before{margin:0}}
+
+</style>

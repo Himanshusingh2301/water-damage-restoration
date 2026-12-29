@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import inspectImage from './images/inspect.png';
+import extractImage from './images/extract.png';
+import dryImage from './images/dry.png';
+import rebuildImage from './images/rebuild.png';
+
+const steps = [
+  { number: '01', title: 'Inspect & Map', time: 'First 60–90 Min', text: 'We locate the source and scan behind walls and under floors with thermal cameras and moisture meters, so we only open what is truly wet.', image: inspectImage, alt: 'Specialist inspecting a wall and plumbing with a moisture meter' },
+  { number: '02', title: 'Fast Water Removal', time: 'Hours 1–4', text: 'Truck-mounted pumps clear standing water fast—pulling far more volume per minute than rental wet vacs so moisture stops spreading.', image: extractImage, alt: 'Standing water spreading across hardwood flooring' },
+  { number: '03', title: 'Verified Structural Drying', time: '3–5 Days', text: 'Commercial LGR dehumidifiers dry framing behind baseboards—not just painted surfaces—sized accurately to keep drying fast and power usage low, with daily text updates until framing hits dry standard.', image: dryImage, alt: 'Technician measuring moisture beneath flooring' },
+  { number: '04', title: 'Sanitize, Final Proof & Rebuild Handoff', time: '', text: 'We run HEPA air scrubbers on dirty-water jobs, hand you a written copy of your final dry-standard readings before gear leaves, and coordinate vetted, Georgia-licensed rebuild contractors.', image: rebuildImage, alt: 'Homeowner and contractor reviewing a restoration scope together' },
+];
+---
+<section class="process" id="drying-process" aria-labelledby="process-title"><div class="wrap">
+  <header><h2 id="process-title">How We Dry Your Property <span>(4 Clear Steps)</span></h2><p>Every job follows IICRC S500 standards-so hidden framing dries completely and your insurance claim holds up.</p></header>
+  <ol class="steps">{steps.map((step,index) => <li class:list={[{reverse:index%2===1}]}><figure><Image src={step.image} alt={step.alt} widths={[480,720,960]} sizes="(max-width: 760px) 100vw, 45vw" loading="lazy"/></figure><div class="step"><div class="meta"><span>Step {step.number}</span>{step.time && <span>{step.time}</span>}</div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol>
+</div></section>
+<style>
+.process{background:#f2f5f7;padding:84px 0;color:#102a43}.wrap{max-width:1180px;margin:auto;padding:0 26px}.process header{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:34px}.process h2{font-size:clamp(32px,4vw,50px);line-height:1.12;margin:0;letter-spacing:-.04em;font-weight:800}.process h2 span{display:block;color:#167980}.process header p{font-size:15px;color:#486581;line-height:1.65;margin:0}.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}.steps li{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid #dce4ea;border-radius:0;overflow:hidden}.steps figure{margin:0;height:215px}.steps figure img{width:100%;height:100%;object-fit:cover}.step{padding:24px 26px 28px}.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:800;color:#167980}.meta span:first-child{background:#edf3f6;padding:7px 10px;border-radius:4px}.meta span+span{color:#486581}.step h3{font-size:24px;line-height:1.2;letter-spacing:-.03em;margin:16px 0 12px;font-weight:800}.step p{color:#486581;font-size:14px;line-height:1.72;margin:0}@media(max-width:760px){.process{padding:55px 0}.process header{grid-template-columns:1fr;gap:15px}.steps{grid-template-columns:1fr}.steps figure{height:200px}}
+
+.process{background:#f2f5f7;padding:92px 0}.steps{grid-template-columns:1fr;gap:17px}.steps li{grid-template-columns:37% 1fr;min-height:230px;border:none;border-radius:0}.steps li.reverse{grid-template-columns:1fr 37%}.steps li.reverse figure{order:2}.steps figure{height:100%;min-height:225px;overflow:hidden}.steps figure img{object-fit:cover}.step{align-self:center;padding:30px 40px}.meta span:first-child{border-radius:0;background:#dcebf0;color:#167980}.step h3{font-size:27px}.steps li:nth-child(odd) .step{border-left:4px solid #167980}.steps li:nth-child(even) .step{border-right:4px solid #167980}@media(max-width:760px){.process{padding:58px 0}.steps li,.steps li.reverse{grid-template-columns:1fr}.steps li.reverse figure{order:0}.steps figure{height:230px;min-height:0}.step{padding:24px}.steps li:nth-child(even) .step{border-right:0;border-left:4px solid #167980}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.steps li:nth-child(odd){animation:w2step-left .8s ease both;animation-timeline:view();animation-range:entry 0% cover 25%}.steps li:nth-child(even){animation:w2step-right .8s ease both;animation-timeline:view();animation-range:entry 0% cover 25%}}}@keyframes w2step-left{from{opacity:0;transform:translateX(-11px)}to{opacity:1;transform:none}}@keyframes w2step-right{from{opacity:0;transform:translateX(11px)}to{opacity:1;transform:none}}
+
+.process{background:#fff;border-top:1px solid #e3eaf0}.steps li{background:#f2f5f7}
+</style>
+
+
+

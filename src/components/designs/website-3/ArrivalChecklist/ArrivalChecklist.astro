@@ -1,0 +1,59 @@
+---
+const actions = [
+  { title: 'Shut off the water.', text: 'Close the sink/toilet valve or your main shut-off. Active pipe break? Call us—we extract while coordinating with your plumber.' },
+  { title: 'Turn off room breakers.', text: 'Never step into standing water near outlets or appliances.' },
+  { title: 'Snap quick photos.', text: 'Take wide shots of wet rooms before moving items for your insurance adjuster.' },
+  { title: 'Leave fans off for dirty water.', text: 'Blowing fans on sewage or muddy floodwater spreads bacteria and mold spores.' },
+];
+---
+<section class="section" id="arrival-checklist" aria-labelledby="arrival-title" data-w3-checklist>
+  <div class="wrap checklist">
+    <header class="check-head"><h2 id="arrival-title">4 Things to Do Right Now <span>(Before Our Crew Arrives)</span></h2><div class="progress"><p data-progress-text aria-live="polite">0 of 4 complete</p><progress value="0" max="4" data-progress-bar aria-label="Checklist completion"></progress></div></header>
+    <ol class="checklist-items">{actions.map(action=><li><label><input type="checkbox"/><span class="action-copy"><span class="action-title" role="heading" aria-level="3">{action.title}</span><span class="description">{action.text}</span></span></label></li>)}</ol>
+    <div class="help"><strong>Can't find your main shut-off valve?</strong><p>Call (404) XXX-XXXX-our live Atlanta dispatcher will talk you through it right now.</p></div>
+  </div>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-w3-checklist]').forEach(section => {
+  const boxes = Array.from(section.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+  const label=section.querySelector<HTMLElement>('[data-progress-text]');
+  const progress=section.querySelector<HTMLProgressElement>('[data-progress-bar]');
+  const update=()=>{const count=boxes.filter(box=>box.checked).length;if(label)label.textContent=String(count)+' of '+String(boxes.length)+' complete';if(progress)progress.value=count;};
+  boxes.forEach(box=>box.addEventListener('change',update));update();
+});
+</script>
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .checklist{max-width:980px;border:1px solid #c8d2c4;background:#faf9f5;box-shadow:0 12px 36px #193e3509;}
+  .check-head{background:#e9eee5;padding:clamp(23px,4vw,40px);display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:end;border-bottom:1px solid #c8d2c4;}
+  .check-head h2{font-size:clamp(29px,3.5vw,46px);margin:0;}.check-head h2 span{display:block;font-size:.65em;color:#475a50;margin-top:6px;}
+  .progress p{font-size:14px;font-weight:750;color:#193e35;margin-bottom:8px;}.progress progress{display:block;width:100%;height:9px;accent-color:#193e35;}
+  .checklist-items{list-style:none;margin:0;padding:0 clamp(23px,4vw,40px);}
+  .checklist-items li{border-bottom:1px solid #c8d2c4;transition:background .2s;}
+  .checklist-items li:last-child{border-bottom:0;}
+  .checklist-items label{display:grid;grid-template-columns:30px 1fr;gap:16px;align-items:start;padding:22px 0;cursor:pointer;}
+  .checklist-items input{appearance:none;display:grid;place-items:center;width:25px;height:25px;margin:0;border:1.5px solid #8b9e88;background:#fff;cursor:pointer;transition:background .2s;}
+  .checklist-items input:checked{background:#193e35;border-color:#193e35;}.checklist-items input:checked:after{content:'';width:11px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px);}
+  .action-copy{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);gap:24px;align-items:start;}
+  .action-title{font-size:17px;font-weight:800;line-height:1.45;}.description{font-size:14px;color:#475a50;line-height:1.7;}
+  .checklist-items li:has(input:checked) .action-title{color:#597e6c;}
+  .help{background:#193e35;color:#faf9f5;padding:21px clamp(23px,4vw,40px);}.help p{color:#e1e9de;font-size:14px;margin-top:4px;}
+  @media(max-width:650px){.check-head{grid-template-columns:1fr;gap:18px}.action-copy{grid-template-columns:1fr;gap:6px}.checklist-items label{padding:18px 0;gap:10px;}}
+
+</style>

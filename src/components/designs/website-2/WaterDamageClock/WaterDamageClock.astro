@@ -1,0 +1,25 @@
+---
+const milestones = [
+  { number: '01', time: 'Hours 1–4', text: 'Water spreads under baseboards, saturates carpet padding, and wicks into drywall. Fast extraction here often saves flooring and cabinetry.' },
+  { number: '02', time: 'Hours 4–24', text: 'Particle-board cabinet toe-kicks swell, drywall softens vertically, and hardwood boards begin cupping at the seams.' },
+  { number: '03', time: 'Hours 24–48', text: 'Warm, humid Atlanta air triggers mold spore germination inside dark wall cavities and subfloors; soaked carpet padding becomes unsalvageable.' },
+  { number: '04', time: 'Hours 48–72', text: 'Visible mold colonies form behind trim and under crawl space insulation; HVAC returns start pushing musty odors room to room.' },
+  { number: '05', time: '72+ Hours', text: 'Framing weakens, structural rot starts, and a 1,500–3,000 dry-out escalates into a $15,000+ mold remediation and multi-room rebuild project.' },
+];
+---
+<section class="clock" id="water-damage-clock" aria-labelledby="clock-title"><div class="wrap">
+  <header><h2 id="clock-title">Why Speed Matters: The Atlanta Water Damage Clock</h2><p>Atlanta's humidity speeds up soaking and mold growth-and most homeowners policies include a "duty to mitigate," meaning waiting too long can jeopardize coverage for secondary damage.</p></header>
+  <ol class="timeline" aria-label="Water damage timeline">
+    {milestones.map((milestone,index) => <li class:list={[{final:index === milestones.length - 1}]}><span class="point" aria-hidden="true"></span><h3>{milestone.time}</h3><p>{milestone.text}</p></li>)}
+  </ol>
+</div></section>
+<style>
+.clock{background:#102a43;color:#fff;padding:80px 0}.wrap{max-width:1240px;margin:auto;padding:0 26px}.clock header{display:grid;grid-template-columns:1fr .65fr;gap:40px;align-items:end;margin-bottom:50px}.clock h2{font-size:clamp(32px,4.3vw,51px);line-height:1.12;letter-spacing:-.042em;margin:0;font-weight:800;color:#fff}.clock header p{font-size:15px;line-height:1.75;color:#dce7ee;margin:0}.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:3px solid #167980}.timeline li{position:relative;padding:27px 19px 20px 0;min-height:210px}.timeline li+li{padding-left:20px;border-left:1px solid #ffffff24}.point{position:absolute;top:-10px;left:-2px;width:17px;height:17px;background:#a6d8db;border:3px solid #102a43;border-radius:50%;outline:2px solid #a6d8db}.timeline h3{font-size:20px;letter-spacing:-.03em;color:#a6d8db;margin:0 0 16px;font-weight:800;white-space:nowrap}.timeline p{font-size:13px;line-height:1.7;color:#dce7ee;margin:0}.timeline .final h3{color:#f2b58c}.timeline .final .point{background:#e67a40;outline:2px solid #e67a40}@media(max-width:960px){.clock header{grid-template-columns:1fr;gap:20px}.timeline{grid-template-columns:1fr;border-top:0;border-left:3px solid #167980;padding-left:22px}.timeline li,.timeline li+li{padding:0 0 28px 5px;min-height:auto;border-left:0}.point{left:-32px;top:4px}.timeline h3{white-space:normal;margin-bottom:8px}}
+
+.clock{background:#102a43}.timeline{position:relative;border-top-color:#7795a9}.timeline li{min-height:222px}.point{background:#a6d8db;outline-color:#a6d8db;border-color:#102a43}.timeline h3{font-size:19px}.timeline li:nth-child(3) .point,.timeline li:nth-child(4) .point{background:#e9b789;outline-color:#e9b789}.timeline .final .point{background:#e67a40;outline-color:#e67a40}.timeline .final h3{color:#f2b58c}.timeline li+li{border-left-color:#ffffff21}@media(min-width:961px){.timeline:before{content:'';height:3px;width:100%;position:absolute;top:-3px;left:0;background:#a6d8db;transform-origin:left}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.timeline:before{animation:w2clock-line .95s ease both;animation-timeline:view();animation-range:entry 0% cover 35%}.timeline li{animation:w2clock-in .65s ease both;animation-timeline:view();animation-range:entry 0% cover 25%}}}@keyframes w2clock-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes w2clock-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.clock{background:#fff;color:#102a43;border-top:1px solid #e3eaf0}.clock h2{color:#102a43}.clock header p{color:#486581}.timeline{border-color:#b8cbd5}.timeline li+li{border-left-color:#dce4ea}.timeline h3{color:#167980}.timeline p{color:#486581}.timeline .final h3{color:#b45a30}.point{border-color:#fff;outline-color:#167980;background:#167980}.timeline li:nth-child(3) .point,.timeline li:nth-child(4) .point{background:#c17b45;outline-color:#c17b45}.timeline .final .point{background:#b45a30;outline-color:#b45a30}.timeline:before{background:#167980}
+</style>
+
+
+

@@ -1,0 +1,48 @@
+---
+const comparisons = [
+  { topic: 'Who Answers at 2 AM', local: 'Live Atlanta dispatcher', national: 'Out-of-state call center' },
+  { topic: 'Arrival Time', local: '~60-min target across ITP & Metro (90–120 min during major storms)', national: 'Remote depot with 2–4 hour wait times' },
+  { topic: 'Who Does the Work', local: 'Dedicated local crew & single point of contact', national: 'Frequent subcontractor handoffs' },
+  { topic: 'Who They Work For', local: 'You—direct accountability & written approval before any add-on', national: 'Often tied to insurer preferred-vendor networks' },
+];
+---
+<section class="section" id="local-comparison" aria-labelledby="comparison-title">
+ <div class="wrap">
+   <h2 id="comparison-title">Local Atlanta Crew vs. National Franchise</h2>
+   <div class="comparison-sheet">
+     <div class="comparison-head" aria-hidden="true"><span>Sam's Water Damage Restorations</span><span></span><span>National Franchise</span></div>
+     {comparisons.map(item=><article class="comparison-row reveal"><h3>{item.topic}</h3><div class="local"><span class="mobile-label">Sam's Water Damage Restorations</span><p>{item.local}</p></div><div class="national"><span class="mobile-label">National Franchise</span><p>{item.national}</p></div></article>)}
+   </div>
+   <div class="compare-call"><p>Want an honest written scope before anyone swings a hammer?</p><a class="cta" href="#moisture-check">Call (404) XXX-XXXX to speak with a local Atlanta specialist <span aria-hidden="true">&#8594;</span></a></div>
+ </div>
+</section>
+
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .comparison-sheet{border-top:1px solid #c7d2c4;}
+  .comparison-head,.comparison-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.58fr) minmax(0,1fr);align-items:stretch;}
+  .comparison-head span{padding:19px 20px;text-align:center;font-size:14px;font-weight:800;color:#193e35;}.comparison-head span:first-child{background:#193e35;color:#faf9f5;}.comparison-head span:last-child{background:#e6e9de;}
+  .comparison-row{border-bottom:1px solid #c7d2c4;}.comparison-row h3{grid-column:2;grid-row:1;text-align:center;display:grid;place-items:center;padding:17px 13px;font-size:14px;margin:0;}
+  .local,.national{display:flex;flex-direction:column;justify-content:center;grid-row:1;padding:21px 24px;}.local{grid-column:1;background:#e3ebe0;border-bottom:1px solid #cbd8c8;}.national{grid-column:3;background:#f1efe8;border-bottom:1px solid #dedfd5;}
+  .local p,.national p{font-size:14px;line-height:1.65;}.local p{font-weight:720;color:#193e35;}
+  .mobile-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+  .compare-call{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;margin-top:23px;}
+  @media(max-width:700px){.comparison-head{display:none}.comparison-row{grid-template-columns:1fr 1fr}.comparison-row h3{grid-column:1/-1;grid-row:1;text-align:left;place-items:start;padding:15px 0}.local,.national{grid-row:2;padding:14px 12px}.local{grid-column:1}.national{grid-column:2}.mobile-label{position:static;width:auto;height:auto;clip:auto;white-space:normal;font-size:11px;font-weight:800;color:#193e35;display:block;margin-bottom:8px}.local p,.national p{font-size:13px;}.compare-call{align-items:flex-start;flex-direction:column}}
+
+</style>

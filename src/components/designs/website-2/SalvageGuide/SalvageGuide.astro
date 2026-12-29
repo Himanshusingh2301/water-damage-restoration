@@ -1,0 +1,22 @@
+---
+const categories = [
+  { level: '01', name: 'Clean Water', category: 'Category 1', cause: 'Burst supply pipe, water heater leak, clean sink overflow', action: 'Usually dried in place to save floors and drywall', className: 'clean' },
+  { level: '02', name: 'Gray Water', category: 'Category 2', cause: 'Washer/dishwasher leak, toilet overflow, groundwater seepage', action: 'Sanitizing treatment + removal of soaked carpet pad', className: 'gray' },
+  { level: '03', name: 'Black Water', category: 'Category 3', cause: 'Sewage backup, storm/creek flood, water sitting 48+ hours', action: 'Safe containment + removal of contaminated drywall, carpet & insulation', className: 'black' },
+];
+---
+<section class="salvage" id="salvage-guide" aria-labelledby="salvage-title"><div class="wrap">
+  <header><h2 id="salvage-title">Can Your Floors &amp; Walls Be Saved?</h2><p>What we save versus remove depends on how dirty the water is-we never tear out dry materials.</p></header>
+  <div class="cards">{categories.map(item => <article class:list={['card',item.className]}><div class="top"><span>{item.category}</span><h3>{item.name}</h3></div><div class="body"><h4>Common Atlanta Cause</h4><p>{item.cause}</p><h4>What We Do</h4><p>{item.action}</p></div></article>)}</div>
+  <p class="note">Dense materials like Atlanta hardwood, plaster, or concrete may need specialty drying mats and 1-2 extra days-we will tell you honestly what can be saved during our first visit.</p>
+</div></section>
+<style>
+.salvage{background:#fff;padding:75px 0;color:#102a43}.wrap{max-width:1180px;margin:auto;padding:0 26px}.salvage header{max-width:810px;margin-bottom:28px}.salvage h2{font-size:clamp(30px,4vw,48px);line-height:1.13;letter-spacing:-.04em;margin:0 0 12px;font-weight:800}.salvage header p{font-size:15px;line-height:1.7;color:#486581;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border-radius:0;overflow:hidden;border:1px solid #dce4ea}.top{padding:23px 22px;background:#edf3f6;color:#102a43;min-height:110px}.gray .top{background:#f9edda;color:#785331}.black .top{background:#e9d9d6;color:#743d33}.top span{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.top h3{font-size:30px;letter-spacing:-.045em;font-weight:800;margin:9px 0 0}.body{padding:24px 22px}.body h4{font-size:12px;color:#486581;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}.body p{margin:0 0 22px;font-size:15px;line-height:1.65;color:#102a43;font-weight:600}.body p:last-child{margin:0}.note{border-left:3px solid #167980;padding-left:16px;font-size:14px;color:#486581;line-height:1.7;margin:22px 0 0}@media(max-width:780px){.salvage{padding:50px 0}.cards{grid-template-columns:1fr}}
+
+.cards{gap:23px}.card{border-radius:0;border:0;border-top:4px solid #167980;border-bottom:1px solid #dce4ea}.card.gray{border-top-color:#c28e55}.card.black{border-top-color:#a85948}.top{min-height:100px;padding:20px 15px;background:#eaf3f5;color:#102a43}.gray .top{background:#f8f0e5;color:#694931}.black .top{background:#f2e7e4;color:#713d34}.top h3{font-size:27px}.body{padding:21px 15px}.body h4{font-size:11px}.note{border-left-color:#167980}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.card{animation:w2salvage-appear .7s ease both;animation-timeline:view();animation-range:entry 0% cover 23%}}}@keyframes w2salvage-appear{from{opacity:0;clip-path:inset(0 0 10%)}to{opacity:1;clip-path:inset(0)}}
+
+.salvage{background:#fff;border-top:1px solid #e3eaf0}
+</style>
+
+
+

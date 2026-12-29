@@ -1,0 +1,27 @@
+<aside class="dispatch" aria-label="24/7 emergency dispatch">
+  <div class="bar-inner">
+    <span class="live-mark" aria-hidden="true"></span>
+    <p><strong>24/7 Live Atlanta Dispatch</strong><span class="separator" aria-hidden="true">&middot;</span><span>~60-Min Arrival</span><span class="separator" aria-hidden="true">&middot;</span></p>
+    <a href="#moisture-check">Call (404) XXX-XXXX <span class="arrow" aria-hidden="true">&#8594;</span></a>
+  </div>
+</aside>
+<style>
+  .dispatch { position: sticky; top: 0; z-index: 30; background: #102a43; color: #fff; border-bottom: 1px solid #35536d; box-shadow: 0 2px 8px #102a4317; }
+  .bar-inner { max-width: 1240px; min-height: 42px; margin: auto; padding: 9px 24px; display: flex; align-items: center; justify-content: center; gap: 11px; font-size: 13px; font-weight: 600; }
+  .bar-inner p { display: flex; align-items: center; gap: 11px; margin: 0; }
+  .bar-inner strong { font-weight: 800; }
+  .live-mark { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #85d4cc; box-shadow: 0 0 0 4px #85d4cc18; }
+  .separator { color: #a3b9cb; }
+  .bar-inner a { display: inline-flex; align-items: center; gap: 8px; color: #a6d8db; text-decoration: none; font-weight: 800; white-space: nowrap; }
+  .bar-inner a:hover { color: #fff; }
+  .arrow { transition: transform .2s ease; }
+  .bar-inner a:hover .arrow { transform: translateX(3px); }
+  @media (max-width: 650px) {
+    .bar-inner { min-height: 40px; padding: 9px 12px; gap: 6px; font-size: 11px; flex-wrap: wrap; }
+    .bar-inner p { gap: 6px; }
+    .live-mark { width: 6px; height: 6px; flex-basis: 6px; }
+  }
+  @media (max-width: 380px) { .bar-inner { font-size: 10px; } }
+  @media (prefers-reduced-motion: no-preference) { .live-mark { animation: dispatch-mark 2.8s ease-in-out infinite; } }
+  @keyframes dispatch-mark { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+</style>

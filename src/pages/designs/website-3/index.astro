@@ -1,10 +1,52 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Website3Layout from '../../../layouts/Website3Layout.astro';
+import Navbar from '../../../components/designs/website-3/Navbar/Navbar.astro';
+import Hero from '../../../components/designs/website-3/Hero/Hero.astro';
+import EmergencyBar from '../../../components/designs/website-3/EmergencyBar/EmergencyBar.astro';
+import CommercialProof from '../../../components/designs/website-3/CommercialProof/CommercialProof.astro';
+import WaterRemoval from '../../../components/designs/website-3/WaterRemoval/WaterRemoval.astro';
+import RestorationServices from '../../../components/designs/website-3/RestorationServices/RestorationServices.astro';
+import WaterDamageBasics from '../../../components/designs/website-3/WaterDamageBasics/WaterDamageBasics.astro';
+import WaterDamageClock from '../../../components/designs/website-3/WaterDamageClock/WaterDamageClock.astro';
+import HiddenWaterZones from '../../../components/designs/website-3/HiddenWaterZones/HiddenWaterZones.astro';
+import DryingProcess from '../../../components/designs/website-3/DryingProcess/DryingProcess.astro';
+import SalvageGuide from '../../../components/designs/website-3/SalvageGuide/SalvageGuide.astro';
+import ArrivalChecklist from '../../../components/designs/website-3/ArrivalChecklist/ArrivalChecklist.astro';
+import CostsInsurance from '../../../components/designs/website-3/CostsInsurance/CostsInsurance.astro';
+import HomeownerPromise from '../../../components/designs/website-3/HomeownerPromise/HomeownerPromise.astro';
+import LocalComparison from '../../../components/designs/website-3/LocalComparison/LocalComparison.astro';
+import AtlantaFieldGuide from '../../../components/designs/website-3/AtlantaFieldGuide/AtlantaFieldGuide.astro';
+import ServiceAreas from '../../../components/designs/website-3/ServiceAreas/ServiceAreas.astro';
+import WaterDamageFaq from '../../../components/designs/website-3/WaterDamageFaq/WaterDamageFaq.astro';
+import FinalCallout from '../../../components/designs/website-3/FinalCallout/FinalCallout.astro';
+import Stats from '../../../components/designs/website-3/Stats/Stats.astro';
 ---
-<BaseLayout title="Website 3 | Design Collection" description="Website 3 design is not added yet.">
-  <main class="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 py-16">
-    <a class="mb-8 w-fit text-sm font-semibold text-cyan-800 underline underline-offset-4" href="/">← All website designs</a>
-    <h1 class="text-4xl font-bold tracking-tight text-slate-950">Website 3</h1>
-    <p class="mt-4 max-w-xl text-lg leading-8 text-slate-600">This design slot is ready for its own self-contained section files.</p>
+<Website3Layout
+  indexable={false}
+  title="24/7 Emergency Water Damage Restoration in Atlanta | Josh Emergency Plumbers"
+  description="IICRC-certified water damage restoration crews serving ITP and Metro Atlanta, 24/7."
+>
+  <EmergencyBar />
+  <Navbar />
+  <main>
+    <Hero />
+    <CommercialProof />
+    <WaterRemoval />
+    <RestorationServices />
+    <WaterDamageBasics />
+    <WaterDamageClock />
+    <HiddenWaterZones />
+    <DryingProcess />
+    <SalvageGuide />
+    <ArrivalChecklist />
+    <CostsInsurance />
+    <HomeownerPromise />
+    <LocalComparison />
+    <AtlantaFieldGuide />
+    <ServiceAreas />
+    <WaterDamageFaq />
+    <FinalCallout />
+    <Stats />
   </main>
-</BaseLayout>
+</Website3Layout>
+

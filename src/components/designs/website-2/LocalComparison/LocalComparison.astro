@@ -1,0 +1,23 @@
+---
+const comparisons = [
+  { topic: 'Who Answers at 2 AM', local: 'Live Atlanta dispatcher', national: 'Out-of-state call center' },
+  { topic: 'Arrival Time', local: '~60-min target across ITP & Metro (90–120 min during major storms)', national: 'Remote depot with 2–4 hour wait times' },
+  { topic: 'Who Does the Work', local: 'Dedicated local crew & single point of contact', national: 'Frequent subcontractor handoffs' },
+  { topic: 'Who They Work For', local: 'You—direct accountability & written approval before any add-on', national: 'Often tied to insurer preferred-vendor networks' },
+];
+---
+<section class="comparison" id="local-comparison" aria-labelledby="comparison-title"><div class="wrap">
+  <h2 id="comparison-title">Local Atlanta Crew <span>vs.</span> National Franchise</h2>
+  <div class="cards">{comparisons.map(item => <article><h3>{item.topic}</h3><div class="answers"><div class="local"><h4>Sam's Water Damage Restorations</h4><p>{item.local}</p></div><div class="national"><h4>National Franchise</h4><p>{item.national}</p></div></div></article>)}</div>
+  <div class="call"><p>Want an honest written scope before anyone swings a hammer?</p><a href="#moisture-check">Call (404) XXX-XXXX to speak with a local Atlanta specialist <span aria-hidden="true">→</span></a></div>
+</div></section>
+<style>
+.comparison{background:#f2f5f7;padding:82px 0;color:#102a43}.wrap{max-width:1180px;margin:auto;padding:0 26px}.comparison h2{font-size:clamp(32px,4vw,50px);line-height:1.12;letter-spacing:-.04em;font-weight:800;margin:0 0 32px}.comparison h2 span{font-style:italic;font-weight:500;color:#167980}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cards article{background:#fff;border:1px solid #dce4ea;border-radius:0;overflow:hidden}.cards h3{margin:0;padding:18px 22px;border-bottom:1px solid #dce4ea;font-weight:800;font-size:18px}.answers{display:grid;grid-template-columns:1fr 1fr}.answers>div{padding:20px 18px}.local{background:#edf3f6;border-top:4px solid #167980}.national{background:#f2f5f7;border-top:4px solid #dce4ea}.answers h4{font-size:11px;text-transform:uppercase;letter-spacing:.055em;line-height:1.45;margin:0 0 12px;color:#486581;font-weight:800}.national h4{color:#486581}.answers p{font-size:14px;line-height:1.65;color:#102a43;margin:0;font-weight:600}.national p{color:#486581;font-weight:500}.call{margin-top:23px;display:flex;align-items:center;justify-content:space-between;gap:16px}.call p{margin:0;font-size:15px;font-weight:700}.call a{color:#167980;font-weight:800;text-decoration:none}.call a:hover{text-decoration:underline}@media(max-width:760px){.comparison{padding:55px 0}.cards{grid-template-columns:1fr}.call{flex-direction:column;align-items:flex-start}}@media(max-width:420px){.answers{grid-template-columns:1fr}.answers>div{padding:16px}}
+
+.comparison{padding:90px 0;background:#f2f5f7}.cards{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #dce4ea}.cards article{display:grid;grid-template-columns:25% 1fr;border:0;border-radius:0;border-bottom:1px solid #dce4ea;background:#fff}.cards h3{border:0;padding:22px;align-self:center}.answers>div{padding:22px}.answers .local{background:#eaf3f5;border-top:0;border-left:3px solid #167980}.answers .national{background:#f6f7f8;border-top:0;border-left:1px solid #dce4ea}.answers h4{font-size:11px;color:#486581}.answers p{color:#102a43}.call{border-left:3px solid #167980;padding-left:18px}.call a{color:#167980}@media(max-width:760px){.comparison{padding:58px 0}.cards article{grid-template-columns:1fr}.cards h3{padding:17px}.answers>div{padding:16px}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.cards article{animation:w2compare-in .66s ease both;animation-timeline:view();animation-range:entry 0% cover 24%}}}@keyframes w2compare-in{from{opacity:0;clip-path:inset(0 6% 0 0)}to{opacity:1;clip-path:inset(0)}}
+
+.comparison{background:#fff;border-top:1px solid #e3eaf0}
+</style>
+
+
+

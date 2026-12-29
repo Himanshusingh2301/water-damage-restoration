@@ -1,0 +1,35 @@
+---
+const stats = [
+  { value: '24/7', label: 'Live Dispatch' },
+  { value: '~60-Min', label: 'Target Arrival' },
+  { value: 'Written', label: 'Scope First' },
+  { value: 'IICRC S500', label: 'Standard' },
+];
+---
+<section class="stats" id="service-facts" aria-labelledby="stats-title">
+ <div class="wrap"><h2 class="sr-only" id="stats-title">Water restoration service commitments</h2>
+ <dl>{stats.map(stat=><div><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl></div>
+</section>
+
+<style>
+
+  .section{background:#faf9f5;color:#193e35;border-bottom:1px solid #dedfd5;padding:clamp(54px,7vw,94px) 0;}
+  .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;}
+  h2{font:400 clamp(32px,4.1vw,54px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#193e35;margin:0 0 22px;text-wrap:balance;}
+  h3{font-size:clamp(18px,1.8vw,23px);line-height:1.32;font-weight:750;letter-spacing:-.035em;margin:0 0 9px;}
+  h4{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;}
+  p{font-size:15px;line-height:1.8;color:#475a50;margin:0;}
+  figure{margin:0;min-width:0;overflow:hidden;background:#e0e5da;}
+  figure :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+  figure:hover :global(img){transform:scale(1.035);}
+  .cta{display:inline-flex;align-items:center;gap:12px;color:#193e35;font-size:14px;font-weight:780;line-height:1.5;text-decoration:none;border-bottom:1px solid #a84e2e;padding-bottom:4px;transition:color .2s;}
+  .cta:hover{color:#a84e2e;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:760px){.wrap{width:calc(100% - 36px)}.section{padding:52px 0}h2{margin-bottom:18px}p{font-size:14px;}}
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 24%;}@keyframes editorial-enter{from{opacity:.48;transform:translateY(15px)}to{opacity:1;transform:none}}}}
+  @media(prefers-reduced-motion:reduce){figure :global(img){transition:none;}figure:hover :global(img){transform:none;}}
+
+  .stats{background:#172f29;color:#faf9f5;padding:27px 0 33px;}.stats dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;}.stats dl div{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;border-top:1px solid #789184;padding-top:12px;}.stats dt{font-size:12px;color:#d3dfd4;}.stats dd{font:400 clamp(22px,2.4vw,32px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0;}
+  @media(max-width:600px){.stats dl{grid-template-columns:repeat(2,1fr);gap:18px}.stats dl div{align-items:flex-start;}}
+
+</style>
