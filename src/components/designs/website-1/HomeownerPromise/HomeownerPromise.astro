@@ -1,0 +1,58 @@
+---
+const promises = [
+  { title: 'Never ask you to sign a blank check.', text: 'You see live moisture readings and a clear written scope before demolition begins.' },
+  { title: 'Never gut dry walls to pad a bill.', text: "If clean-water framing can be dried safely in place, we dry it—we don't tear it out." },
+  { title: 'Never leave equipment running past dry standard.', text: 'Dehumidifiers and fans come out the day meters confirm your home is dry.' },
+  { title: 'Never add unapproved change orders or ghost you.', text: 'You get responsive communication throughout drying and written approval before any scope change.' },
+];
+---
+
+<section class="homeowner-promise" id="homeowner-promise" aria-labelledby="homeowner-promise-title">
+  <div class="promise-inner">
+    <div class="promise-heading">
+      <span class="promise-rule" aria-hidden="true"></span>
+      <h2 id="homeowner-promise-title">What We Will Never Do <span>(Our Atlanta Homeowner Promise)</span></h2>
+    </div>
+
+    <ol class="promise-list">
+      {promises.map((promise, index) => (
+        <li>
+          <span class="promise-number">{String(index + 1).padStart(2, '0')}</span>
+          <strong>{promise.title}</strong>
+          <p>{promise.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .homeowner-promise { padding: 100px 32px 108px; background: #103c55; color: #fff; }
+  .promise-inner { display: grid; grid-template-columns: minmax(280px, .7fr) minmax(0, 1.3fr); align-items: start; gap: clamp(55px, 8vw, 120px); width: min(1240px, 100%); margin: auto; }
+  .promise-heading { position: sticky; top: 90px; }
+  .promise-rule { display: block; width: 50px; height: 4px; margin-bottom: 28px; background: #e96745; }
+  .promise-heading h2 { max-width: 490px; margin: 0; font-size: clamp(40px, 4.1vw, 54px); font-weight: 760; line-height: 1.1; letter-spacing: -.04em; }
+  .promise-heading h2 span { display: block; margin-top: 20px; color: #9ecddd; font-size: .38em; font-weight: 750; line-height: 1.35; letter-spacing: -.01em; }
+  .promise-list { margin: 0; padding: 0; border-top: 1px solid #ffffff45; list-style: none; }
+  .promise-list li { display: grid; grid-template-columns: 42px minmax(0, .9fr) minmax(0, 1fr); align-items: start; gap: 21px; padding: 31px 0; border-bottom: 1px solid #ffffff45; transition: padding-left .23s ease, background-color .23s ease; }
+  .promise-list li:hover { padding-left: 13px; background: #ffffff0b; }
+  .promise-number { padding-top: 3px; color: #f28a68; font-size: 12px; font-weight: 850; letter-spacing: .13em; }
+  .promise-list strong { color: #fff; font-size: 19px; font-weight: 750; line-height: 1.35; letter-spacing: -.02em; }
+  .promise-list p { margin: 0; color: #c5dee6; font-size: 16px; line-height: 1.65; }
+  @media (max-width: 1080px) {
+    .promise-inner { grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: 45px; }
+    .promise-list li { grid-template-columns: 32px 1fr; gap: 6px 14px; }
+    .promise-list p { grid-column: 2; }
+  }
+  @media (max-width: 760px) {
+    .homeowner-promise { padding: 72px 20px 80px; }
+    .promise-inner { grid-template-columns: 1fr; gap: 37px; }
+    .promise-heading { position: static; }
+    .promise-heading h2 { font-size: clamp(36px, 8vw, 46px); }
+    .promise-heading h2 span { margin-top: 12px; font-size: .43em; }
+    .promise-list li { padding: 24px 0; }
+    .promise-list strong { font-size: 18px; }
+    .promise-list p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .promise-list li { transition: none; } }
+</style>

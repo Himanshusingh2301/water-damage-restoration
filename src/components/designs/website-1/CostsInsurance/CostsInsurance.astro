@@ -1,0 +1,110 @@
+---
+const scenarios = [
+  { scenario: 'Minor Clean Leak (Caught Fast)', range: '$300–$1,300', driver: 'Single room, fast extraction, minimal tear-out' },
+  { scenario: 'Bathroom or Appliance Leak (~50 sq ft)', range: '$1,150–$2,000', driver: 'Extraction, drying & minor drywall/flooring repair' },
+  { scenario: 'Flooded Basement (~500 sq ft)', range: '$8,500–$19,500', driver: 'Extraction, dehumidification & finish replacement' },
+  { scenario: 'Whole-Home or Major Flood (1,500+ sq ft)', range: '$28,000–$62,000+', driver: 'Multi-room drying, structural rebuild & contents' },
+];
+---
+
+<section class="costs-insurance" id="costs-insurance" aria-labelledby="costs-insurance-title">
+  <div class="costs-inner">
+    <div class="costs-feature">
+      <header class="feature-intro">
+        <h2 id="costs-insurance-title">Water Damage Restoration Costs &amp; Insurance in Atlanta</h2>
+        <div class="intro-bottom">
+          <h3>What Water Damage Cleanup Actually Costs in Atlanta</h3>
+          <p>Final cost depends on affected square footage, water cleanliness, and whether finishes need replacement. Here are typical Atlanta ranges—not vague national averages:</p>
+        </div>
+      </header>
+
+      <div class="price-list" aria-label="Typical Atlanta water damage restoration costs">
+        {scenarios.map((item, index) => (
+          <article class="price-row">
+            <span class="price-index">{String(index + 1).padStart(2, '0')}</span>
+            <div class="price-copy"><strong class="scenario-title">{item.scenario}</strong><p>{item.driver}</p></div>
+            <strong class="price-range">{item.range}</strong>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="cost-details">
+      <p>Extraction and initial drying typically run <strong>$3–$7 per square foot.</strong> Standard-hour inspections are free; if after-hours emergency rates apply, we state them upfront before rolling a truck.</p>
+      <p>Running commercial drying gear for 3–5 days adds roughly <strong>$30–$100 in electricity</strong>—another reason we size equipment accurately and remove it the day framing is dry.</p>
+    </div>
+
+    <div class="insurance-area">
+      <h3>Will Homeowners Insurance Cover Your Loss?</h3>
+      <div class="coverage-grid">
+        <div class="coverage-item covered">
+          <strong class="coverage-title">Usually Covered</strong>
+          <p>Sudden, accidental water events—burst supply pipes, failed water heaters, appliance hose breaks, and storm-driven roof leaks.</p>
+        </div>
+        <div class="coverage-item excluded">
+          <strong class="coverage-title">Usually Excluded (Without a Rider)</strong>
+          <p>Slow leaks from deferred maintenance, rising creek or groundwater flooding (requires separate flood/NFIP insurance), and sewage backups (requires a sewer-backup endorsement).</p>
+        </div>
+      </div>
+      <div class="insurance-detail">
+        <p>In Georgia, you have the right to choose your own restoration company—you do not have to wait on or accept your insurer's preferred vendor. On covered losses within your policy limits, you pay your deductible, and we review your declarations page with you first so mold or sewer caps never catch you off guard.</p>
+        <p>We bill in <strong>Xactimate</strong> with full photo and drying documentation—or give you an honest self-pay quote when a minor leak sits close to your deductible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .costs-insurance { padding: 90px 32px 104px; background: #fff; color: #173f49; }
+  .costs-inner { width: min(1240px, 100%); margin: auto; }
+  .costs-feature { display: grid; grid-template-columns: minmax(330px, .82fr) minmax(0, 1.18fr); min-height: 656px; }
+  .feature-intro { display: flex; justify-content: space-between; flex-direction: column; gap: 70px; padding: clamp(34px, 4vw, 56px); background: #103c55; color: #fff; }
+  .feature-intro h2 { max-width: 480px; margin: 0; font-size: clamp(38px, 4vw, 52px); font-weight: 760; line-height: 1.09; letter-spacing: -.045em; }
+  .intro-bottom { padding-top: 25px; border-top: 1px solid #ffffff40; }
+  .intro-bottom h3 { max-width: 440px; margin: 0 0 13px; color: #b7e4f1; font-size: 23px; font-weight: 750; line-height: 1.22; letter-spacing: -.02em; }
+  .intro-bottom p { max-width: 450px; margin: 0; color: #d4e8ef; font-size: 16px; line-height: 1.65; }
+  .price-list { background: #f1f7f9; }
+  .price-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 17px; min-height: 164px; padding: 27px 33px; border-bottom: 1px solid #d5e5ea; transition: background-color .2s ease; }
+  .price-row:last-child { border-bottom: 0; }
+  .price-row:hover { background: #e8f3f7; }
+  .price-index { align-self: start; padding-top: 4px; color: #e96745; font-size: 12px; font-weight: 850; letter-spacing: .1em; }
+  .price-copy .scenario-title { display: block; max-width: 330px; margin: 0 0 10px; color: #173f49; font-size: 20px; font-weight: 760; line-height: 1.25; letter-spacing: -.025em; }
+  .price-copy p { max-width: 360px; margin: 0; color: #526a74; font-size: 15px; line-height: 1.52; }
+  .price-range { align-self: center; color: #147da1; font-size: clamp(21px, 2vw, 26px); font-weight: 800; line-height: 1.13; letter-spacing: -.035em; white-space: nowrap; }
+  .cost-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px; padding: 29px 0 31px; border-bottom: 1px solid #d5e5ea; }
+  .cost-details p { margin: 0; color: #526a74; font-size: 16px; line-height: 1.67; }
+  .cost-details strong, .insurance-detail strong { color: #173f49; }
+  .insurance-area { padding-top: 82px; }
+  .insurance-area > h3 { max-width: 780px; margin: 0 0 34px; font-size: clamp(32px, 3.5vw, 45px); font-weight: 760; line-height: 1.13; letter-spacing: -.04em; }
+  .coverage-grid { border-top: 2px solid #103c55; border-bottom: 1px solid #d5e5ea; }
+  .coverage-item { display: grid; grid-template-columns: minmax(230px, .36fr) minmax(0, 1fr); min-height: 130px; }
+  .coverage-item + .coverage-item { border-top: 1px solid #d5e5ea; }
+  .coverage-item .coverage-title { display: flex; align-items: center; margin: 0; padding: 24px 30px; border-left: 4px solid #147da1; background: #edf6f9; color: #147da1; font-size: 22px; font-weight: 760; line-height: 1.28; }
+  .excluded .coverage-title { border-left-color: #e96745; background: #fff4ef; color: #c95639; }
+  .coverage-item p { align-self: center; max-width: 780px; margin: 0; padding: 25px 38px; color: #344f5b; font-size: 18px; line-height: 1.62; }
+  .insurance-detail { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 58px; padding-top: 30px; }
+  .insurance-detail p { margin: 0; color: #526a74; font-size: 16px; line-height: 1.68; }
+  @media (max-width: 1050px) {
+    .costs-feature { grid-template-columns: 1fr; }
+    .feature-intro { gap: 35px; }
+    .feature-intro h2 { max-width: 780px; }
+    .intro-bottom { max-width: 720px; }
+    .price-row { min-height: 135px; }
+  }
+  @media (max-width: 720px) {
+    .costs-insurance { padding: 65px 20px 73px; }
+    .feature-intro { padding: 30px 25px; }
+    .feature-intro h2 { font-size: clamp(34px, 8vw, 44px); }
+    .intro-bottom h3 { font-size: 21px; }
+    .price-row { grid-template-columns: 26px minmax(0, 1fr); gap: 6px 13px; min-height: 0; padding: 22px 18px; }
+    .price-range { grid-column: 2; grid-row: 2; font-size: 22px; }
+    .price-copy .scenario-title { margin-bottom: 6px; font-size: 18px; }
+    .cost-details { grid-template-columns: 1fr; gap: 15px; }
+    .insurance-area { padding-top: 63px; }
+    .coverage-item { grid-template-columns: 1fr; min-height: 0; }
+    .coverage-item .coverage-title { padding: 18px 22px; font-size: 20px; }
+    .coverage-item p { padding: 20px 22px 23px; font-size: 16px; }
+    .insurance-detail { grid-template-columns: 1fr; gap: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .price-row { transition: none; } }
+</style>

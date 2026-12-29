@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 600" role="img" aria-labelledby="title desc">
+  <style>
+    .routes { animation: routes 16s linear infinite; }
+    .marker { transform-box: fill-box; transform-origin: center; animation: glow 2.8s ease-in-out infinite; }
+    .marker:nth-child(2) { animation-delay: .7s; }
+    .marker:nth-child(3) { animation-delay: 1.4s; }
+    .marker:nth-child(4) { animation-delay: 2.1s; }
+    @keyframes routes { to { stroke-dashoffset: -112; } }
+    @keyframes glow { 50% { opacity: .5; transform: scale(1.55); } }
+    @media (prefers-reduced-motion: reduce) { .routes, .marker { animation: none; } }
+  </style>
+  <title id="title">Illustrated Atlanta service area</title>
+  <desc id="desc">Stylized routes radiating from Atlanta toward surrounding Metro communities.</desc>
+  <defs>
+    <linearGradient id="ground" x2="1" y2="1">
+      <stop stop-color="#174f6e"/>
+      <stop offset="1" stop-color="#0a344d"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+    </pattern>
+  </defs>
+  <rect width="680" height="600" fill="url(#ground)"/>
+  <rect width="680" height="600" fill="url(#grid)"/>
+  <g fill="none" stroke="#7dc4db" stroke-opacity=".21" stroke-width="2">
+    <path d="M-30 130C103 76 149 181 285 143S499 78 713 132"/>
+    <path d="M-31 443C109 395 187 503 331 462S541 372 709 446"/>
+    <path d="M117-22C169 107 106 210 168 310S219 488 167 623"/>
+    <path d="M505-26C455 97 533 212 472 322S450 492 528 623"/>
+  </g>
+  <g class="routes" fill="none" stroke="#d3edf5" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 9">
+    <path d="M345 302 133 128"/><path d="M345 302 567 120"/><path d="M345 302 568 475"/><path d="M345 302 113 469"/>
+  </g>
+  <path d="M345 302C258 214 199 213 169 173M345 302c91-89 136-93 182-129M345 302c80 79 127 116 169 141M345 302c-78 78-132 115-176 141" fill="none" stroke="#57b8d7" stroke-width="11" stroke-linecap="round" stroke-opacity=".42"/>
+  <g fill="#f47b55">
+    <circle class="marker" cx="133" cy="128" r="9"/><circle class="marker" cx="567" cy="120" r="9"/><circle class="marker" cx="568" cy="475" r="9"/><circle class="marker" cx="113" cy="469" r="9"/>
+  </g>
+  <g fill="#fff" stroke="#f47b55" stroke-width="5">
+    <circle cx="345" cy="302" r="76"/>
+  </g>
+  <circle cx="345" cy="302" r="66" fill="#fff"/>
+  <text x="345" y="296" fill="#103c55" font-family="Arial,sans-serif" font-size="31" font-weight="800" text-anchor="middle">ATLANTA</text>
+  <text x="345" y="324" fill="#147da1" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3" text-anchor="middle">ITP + METRO</text>
+  <g fill="#d6eef6" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">
+    <text x="68" y="104">INTOWN</text>
+    <text x="509" y="94">NORTH</text>
+    <text x="514" y="519">EAST</text>
+    <text x="57" y="510">WEST</text>
+  </g>
+  <path d="M0 560c117-29 214-10 313-40s217-41 367-10v90H0z" fill="#082b3e" opacity=".7"/>
+  <path d="M0 584h680" stroke="#f47b55" stroke-width="5"/>
+</svg>

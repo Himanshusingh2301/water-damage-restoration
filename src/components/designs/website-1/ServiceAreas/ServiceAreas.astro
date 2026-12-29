@@ -1,0 +1,112 @@
+---
+import coverageIllustration from './images/atlanta-coverage.svg';
+
+const areas = [
+  {
+    id: 'atlanta-itp',
+    number: '01',
+    title: 'Intown Atlanta (ITP)',
+    places: 'Midtown, Buckhead, Virginia-Highland, Grant Park, Inman Park, Old Fourth Ward, East Point, Decatur',
+  },
+  {
+    id: 'fulton-dekalb',
+    number: '02',
+    title: 'Fulton & DeKalb Counties',
+    places: 'Sandy Springs, Brookhaven, Dunwoody, Roswell, Alpharetta, Tucker, Chamblee',
+  },
+  {
+    id: 'cobb-gwinnett',
+    number: '03',
+    title: 'Cobb & Gwinnett Counties',
+    places: 'Marietta, East Cobb, Smyrna, Vinings, Norcross, Peachtree Corners, Duluth, Lawrenceville',
+  },
+];
+---
+
+<section class="service-areas" id="coverage" aria-labelledby="service-areas-title">
+  <div class="areas-inner">
+    <div class="coverage-intro">
+      <header class="areas-heading">
+        <span class="eyebrow">LOCAL COVERAGE</span>
+        <h2 id="service-areas-title">Serving Atlanta (ITP) &amp; Metro Atlanta <span>24/7</span></h2>
+        <span class="heading-line" aria-hidden="true"></span>
+      </header>
+      <div class="areas-visual">
+        <img src={coverageIllustration.src} alt="Illustrated routes radiating from Atlanta to surrounding Metro communities" loading="lazy" width="680" height="600" />
+        <div class="visual-caption"><span aria-hidden="true"></span> ITP + METRO ATLANTA</div>
+      </div>
+    </div>
+
+    <div class="areas-list" aria-label="Communities served">
+      {areas.map((area) => (
+        <article class="area" id={area.id}>
+          <span class="area-number" aria-hidden="true">{area.number}</span>
+          <div class="area-copy">
+            <h3>{area.title}</h3>
+            <p>{area.places}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="reviews-placeholder" aria-label="Reviews coming soon">
+      <span class="review-mark" aria-hidden="true">“</span>
+      <p>Verified Google Business Profile reviews by Atlanta neighborhood and job type will appear here once available.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-areas { padding: 80px 32px 104px; background: #fff; color: #173f49; }
+  .areas-inner { width: min(1240px, 100%); margin: auto; }
+  .coverage-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); min-height: 378px; overflow: hidden; background: #103c55; }
+  .areas-heading { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 55px clamp(36px, 5vw, 72px); }
+  .eyebrow { display: block; margin-bottom: 21px; color: #9bd9ec; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+  .areas-heading h2 { max-width: 620px; margin: 0; color: #fff; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.17; letter-spacing: -.04em; }
+  .areas-heading h2 span { color: #fa8664; }
+  .heading-line { width: 72px; height: 4px; margin-top: 32px; background: #fa8664; }
+  .areas-visual { position: relative; min-width: 0; overflow: hidden; }
+  .areas-visual::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #103c55 0, transparent 22%); content: ''; pointer-events: none; }
+  .areas-visual img { display: block; width: 100%; height: 100%; object-fit: cover; animation: map-drift 14s ease-in-out infinite alternate; }
+  .visual-caption { position: absolute; z-index: 2; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #ffffff55; background: #0b344ad9; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+  .visual-caption span { width: 8px; height: 8px; border-radius: 50%; background: #f47b55; box-shadow: 0 0 0 5px #f47b5533; animation: beacon 2.6s ease-in-out infinite; }
+  .areas-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #cbdde4; }
+  .area { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 34px 30px 36px; border-right: 1px solid #cbdde4; transition: background-color .25s ease; }
+  .area:first-child { padding-left: 0; }
+  .area:last-child { padding-right: 0; border-right: 0; }
+  .area::after { position: absolute; right: 30px; bottom: -1px; left: 30px; height: 3px; background: #e96745; content: ''; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+  .area:first-child::after { left: 0; }
+  .area:last-child::after { right: 0; }
+  .area:hover::after { transform: scaleX(1); }
+  .area-number { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid #e96745; border-radius: 50%; color: #e96745; font-size: 13px; font-weight: 800; transition: color .25s ease, background-color .25s ease; }
+  .area:hover .area-number { background: #e96745; color: #fff; }
+  .area h3 { margin: 0 0 13px; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.26; letter-spacing: -.028em; }
+  .area p { margin: 0; color: #4e6570; font-size: 15px; line-height: 1.7; }
+  .reviews-placeholder { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+  .review-mark { height: 33px; color: #e96745; font-size: 54px; font-weight: 800; line-height: 1; }
+  .reviews-placeholder p { margin: 0; color: #526a74; font-size: 14px; line-height: 1.55; }
+  @keyframes map-drift { from { transform: scale(1); } to { transform: scale(1.055) translateX(-8px); } }
+  @keyframes beacon { 50% { box-shadow: 0 0 0 11px #f47b550b; } }
+  @media (max-width: 900px) {
+    .service-areas { padding: 72px 26px 88px; }
+    .coverage-intro { min-height: 350px; }
+    .areas-heading { padding: 38px; }
+    .area { padding: 27px 19px; }
+  }
+  @media (max-width: 700px) {
+    .service-areas { padding: 62px 20px 74px; }
+    .coverage-intro { display: flex; flex-direction: column; }
+    .areas-heading { padding: 38px 27px 32px; }
+    .areas-heading h2 { font-size: clamp(30px, 7vw, 40px); }
+    .heading-line { margin-top: 24px; }
+    .areas-visual img { height: auto; aspect-ratio: 1.8; }
+    .areas-visual::before { background: linear-gradient(180deg, #103c55, transparent 18%); }
+    .areas-list { grid-template-columns: 1fr; }
+    .area, .area:first-child, .area:last-child { flex-direction: row; gap: 18px; padding: 24px 0; border: 0; border-bottom: 1px solid #cbdde4; }
+    .area:last-child { border-bottom: 0; }
+    .area-number { flex: 0 0 42px; }
+    .area::after, .area:first-child::after, .area:last-child::after { right: 0; left: 0; }
+    .reviews-placeholder { margin-top: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .area, .area::after, .area-number { transition: none; } .areas-visual img, .visual-caption span { animation: none; } }
+</style>

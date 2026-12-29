@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Website Design Collection" description="Choose a website design concept to preview.">
+  <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-16 sm:px-10">
+    <header class="mb-10 max-w-2xl">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-cyan-800">Design collection</p>
+      <h1 class="text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">Choose a website design</h1>
+      <p class="mt-5 text-lg leading-8 text-slate-600">Open a concept to explore its page design.</p>
+    </header>
+    <nav aria-label="Website designs" class="grid gap-4 sm:grid-cols-3">
+      <a class="group flex min-h-36 items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-800" href="/designs/website-1/">
+        <span class="text-xl font-bold">Website 1</span><span aria-hidden="true" class="text-2xl text-cyan-800 transition group-hover:translate-x-1">&#8594;</span>
+      </a>
+      <a class="group flex min-h-36 items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-800" href="/designs/website-2/">
+        <span class="text-xl font-bold">Website 2</span><span aria-hidden="true" class="text-2xl text-cyan-800 transition group-hover:translate-x-1">&#8594;</span>
+      </a>
+      <a class="group flex min-h-36 items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-800" href="/designs/website-3/">
+        <span class="text-xl font-bold">Website 3</span><span aria-hidden="true" class="text-2xl text-cyan-800 transition group-hover:translate-x-1">&#8594;</span>
+      </a>
+    </nav>
+  </main>
+</BaseLayout>
+

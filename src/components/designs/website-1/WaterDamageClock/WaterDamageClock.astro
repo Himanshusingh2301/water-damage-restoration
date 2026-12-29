@@ -1,0 +1,89 @@
+---
+const milestones = [
+  { number: '01', time: 'Hours 1–4', text: 'Water spreads under baseboards, saturates carpet padding, and wicks into drywall. Fast extraction here often saves flooring and cabinetry.' },
+  { number: '02', time: 'Hours 4–24', text: 'Particle-board cabinet toe-kicks swell, drywall softens vertically, and hardwood boards begin cupping at the seams.' },
+  { number: '03', time: 'Hours 24–48', text: 'Warm, humid Atlanta air triggers mold spore germination inside dark wall cavities and subfloors; soaked carpet padding becomes unsalvageable.' },
+  { number: '04', time: 'Hours 48–72', text: 'Visible mold colonies form behind trim and under crawl space insulation; HVAC returns start pushing musty odors room to room.' },
+  { number: '05', time: '72+ Hours', text: 'Framing weakens, structural rot starts, and a 1,500–3,000 dry-out escalates into a $15,000+ mold remediation and multi-room rebuild project.' },
+];
+---
+
+<section class="damage-clock" id="water-damage-clock" aria-labelledby="water-damage-clock-title">
+  <div class="clock-inner">
+    <header class="clock-intro">
+      <h2 id="water-damage-clock-title">Why Speed Matters: The Atlanta Water Damage Clock</h2>
+      <p>Atlanta's humidity speeds up soaking and mold growth—and most homeowners policies include a "duty to mitigate," meaning waiting too long can jeopardize coverage for secondary damage.</p>
+    </header>
+
+    <div class="clock-layout">
+      <div class="dial-wrap" aria-hidden="true">
+        <div class="dial">
+          <span class="dial-tick tick-one"></span>
+          <span class="dial-tick tick-two"></span>
+          <span class="dial-tick tick-three"></span>
+          <span class="dial-tick tick-four"></span>
+          <span class="dial-tick tick-five"></span>
+          <div class="dial-center"><strong>72+</strong><span>HOURS</span></div>
+        </div>
+        <div class="dial-caption"><span></span>Water damage progresses fast</div>
+      </div>
+
+      <ol class="clock-steps" aria-label="Water damage timeline">
+        {milestones.map((milestone) => (
+          <li class:list={['clock-step', { 'clock-step-final': milestone.number === '05' }]}>
+            <div class="step-time"><span>{milestone.number}</span><h3>{milestone.time}</h3></div>
+            <p>{milestone.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .damage-clock { padding: 90px 32px 102px; background: #fff; color: #173f49; }
+  .clock-inner { width: min(1240px, 100%); margin: auto; }
+  .clock-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .65fr); align-items: end; gap: 66px; margin-bottom: 58px; }
+  .clock-intro h2 { max-width: 720px; margin: 0; font-size: clamp(38px, 4.2vw, 54px); line-height: 1.1; font-weight: 760; letter-spacing: -.04em; }
+  .clock-intro p { margin: 0 0 4px; color: #526a74; font-size: 17px; line-height: 1.7; }
+  .clock-layout { display: grid; grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(45px, 7vw, 100px); }
+  .dial-wrap { position: sticky; top: 95px; display: flex; align-items: center; flex-direction: column; padding: 32px 0 0; }
+  .dial { position: relative; display: grid; width: min(100%, 398px); aspect-ratio: 1; place-items: center; border-radius: 50%; background: conic-gradient(from -90deg, #19799d 0 18%, #2189a9 18% 36%, #3499b3 36% 54%, #72b5c4 54% 72%, #e96745 72% 91%, #dce9ec 91% 100%); box-shadow: 0 20px 40px #0b3e5418; }
+  .dial::before { position: absolute; inset: 22px; border-radius: 50%; background: #103c55; content: ''; }
+  .dial::after { position: absolute; inset: 48px; border: 1px solid #ffffff36; border-radius: 50%; content: ''; }
+  .dial-center { position: relative; z-index: 2; display: flex; align-items: center; flex-direction: column; color: #fff; }
+  .dial-center strong { font-size: clamp(78px, 8vw, 112px); line-height: .95; font-weight: 780; letter-spacing: -.07em; }
+  .dial-center span { margin-top: 13px; color: #a9d7e5; font-size: 15px; font-weight: 800; letter-spacing: .24em; }
+  .dial-tick { position: absolute; z-index: 2; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #147da1; }
+  .tick-one { top: 12%; left: 20%; }.tick-two { top: 5%; right: 32%; }.tick-three { top: 35%; right: 6%; }.tick-four { right: 17%; bottom: 13%; }.tick-five { bottom: 8%; left: 26%; background: #e96745; }
+  .dial-caption { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: #4d6974; font-size: 13px; font-weight: 750; letter-spacing: .04em; }
+  .dial-caption span { width: 25px; height: 2px; background: #e96745; }
+  .clock-steps { margin: 0; padding: 0; border-top: 1px solid #dce8eb; list-style: none; }
+  .clock-step { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; gap: 25px; padding: 25px 5px; border-bottom: 1px solid #dce8eb; transition: background-color .25s ease, padding .25s ease; }
+  .clock-step:hover { padding-left: 15px; background: #f2f8fa; }
+  .step-time span { display: block; margin-bottom: 8px; color: #1582a3; font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+  .step-time h3 { margin: 0; color: #173f49; font-size: 21px; line-height: 1.2; font-weight: 760; letter-spacing: -.025em; }
+  .clock-step p { margin: 0; color: #435e69; font-size: 16px; line-height: 1.65; }
+  .clock-step-final .step-time span, .clock-step-final .step-time h3 { color: #e96745; }
+  @media (max-width: 960px) {
+    .clock-intro { grid-template-columns: 1fr; gap: 20px; margin-bottom: 38px; }
+    .clock-intro p { max-width: 760px; }
+    .clock-layout { grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr); gap: 35px; }
+    .clock-step { grid-template-columns: 1fr; gap: 9px; padding: 19px 4px; }
+    .step-time { display: flex; align-items: baseline; gap: 12px; }
+    .step-time span { margin: 0; }
+  }
+  @media (max-width: 680px) {
+    .damage-clock { padding: 65px 20px 72px; }
+    .clock-intro h2 { font-size: clamp(34px, 8vw, 44px); }
+    .clock-intro p { font-size: 16px; }
+    .clock-layout { display: block; }
+    .dial-wrap { position: static; padding: 0 0 38px; }
+    .dial { width: min(100%, 300px); }
+    .dial-center strong { font-size: 82px; }
+    .dial-caption { margin-top: 18px; }
+    .clock-step { grid-template-columns: 1fr; padding: 19px 4px; }
+    .clock-step p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .clock-step { transition: none; } }
+</style>

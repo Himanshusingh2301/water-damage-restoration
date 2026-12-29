@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from './images/plumber-van-hero.png';
+---
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-sky" aria-hidden="true">
+    <Image src={heroImage} alt="" widths={[800,1200,1680,2000]} sizes="100vw" loading="eager" />
+  </div>
+  <Image class="hero-background" src={heroImage} alt="Friendly plumber in blue overalls standing beside a service van" widths={[800,1200,1680,2000]} sizes="100vw" fetchpriority="high" loading="eager" />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-navigation"><slot name="navigation" /></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span><strong>24/7</strong> Emergency</span><span>Water Damage</span><span>Restoration in Atlanta, GA</span></h1>
+      <p>Local IICRC-certified crews staged across ITP and Metro Atlanta—on site in ~60 minutes, not 3 hours. Residential and commercial extraction, drying, and direct insurance billing.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="tel:+1404XXXXXXX">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+        <a class="hero-secondary" href="#moisture-check">Request a Free Moisture Check</a>
+      </div>
+      <p class="hero-note">Free on-site moisture check during standard hours—zero obligation.</p>
+    </div>
+    <p class="hero-proof">Buckhead <i>·</i> Midtown <i>·</i> Decatur <i>·</i> Sandy Springs <i>·</i> Marietta <i>·</i> East Cobb <i>·</i> All ITP & Metro Atlanta ZIPs</p>
+  </div>
+</section>
+<style>
+  .hero { --hero-height: clamp(650px, 46vw, 700px); position: relative; isolation: isolate; height: var(--hero-height); overflow: hidden; background: #155e85; color: #fff; }
+  .hero-sky { position: absolute; z-index: -3; top: 0; right: 0; width: min(100%, calc((var(--hero-height) - 88px) * 1.776833)); height: 89px; overflow: hidden; pointer-events: none; }
+  .hero-sky :global(img) { display: block; width: 100%; height: auto; transform: scaleY(100); transform-origin: center top; }
+  .hero :global(.hero-background) { position: absolute; z-index: -3; top: 88px; right: 0; bottom: 0; display: block; width: 100%; height: calc(100% - 88px); object-fit: contain; object-position: right bottom; }
+  .hero-shade { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, #155e85 0%, #155e85f5 34%, #155e85a6 48%, transparent 68%); pointer-events: none; }
+  .hero-navigation { position: relative; z-index: 3; }
+  .hero-inner { position: relative; width: min(1240px, calc(100% - 16vw)); height: calc(100% - 88px); margin: 0 auto; }
+  .hero-copy { position: absolute; top: 10%; left: 0; width: 52%; max-width: 680px; }
+  .hero h1 { margin: 0 0 22px; font-family: "Segoe UI", Arial, sans-serif; font-size: clamp(38px, 3.25vw, 50px); font-weight: 700; line-height: 1.16; letter-spacing: -.012em; }
+  .hero h1 span { display: block; }
+  .hero h1 strong { color: #ffe066; font-weight: 800; }
+  .hero-copy > p { max-width: 590px; margin: 0; color: #f0f7fb; font-size: 16px; line-height: 1.5; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 22px; margin-top: 24px; padding: 16px 24px; border-radius: 99px; background: #fff; box-shadow: 0 5px 12px #032c4c35; color: #173f49; font-size: 16px; font-weight: 800; text-decoration: none; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .hero-cta:hover { transform: translateY(-3px); background: #79e1ff; box-shadow: 0 8px 24px #032c4c55; }
+  .hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+  .hero-secondary { display: inline-flex; align-items: center; justify-content: center; margin-top: 24px; padding: 14px 18px; border: 1px solid #d4eaf580; border-radius: 99px; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+  .hero-secondary:hover { transform: translateY(-2px); border-color: #fff; background: #ffffff18; }
+  .hero-note { margin-top: 11px !important; color: #d4eaf5 !important; font-size: 14px !important; }
+  .hero-proof { position: absolute; right: 0; bottom: 30px; left: 0; margin: 0; padding: 13px 17px; border: 1px solid #ffffff35; border-radius: 12px; background: #0c426766; color: #f3f9fc; font-size: 13px; font-weight: 600; line-height: 1.5; }
+  .hero-proof i { padding: 0 5px; color: #8ce5ff; font-style: normal; }
+  @media (max-width: 1000px) {
+    .hero { --hero-height: 650px; }
+    .hero-inner { width: calc(100% - 12vw); }
+    .hero-copy { top: 10%; width: 54%; }
+    .hero h1 { font-size: clamp(34px, 4vw, 42px); }
+    .hero-copy > p { font-size: 15px; }
+  }
+  @media (max-width: 650px) {
+    .hero { --hero-height: 850px; }
+    .hero-sky { display: none; }
+    .hero :global(.hero-background) { top: auto; bottom: 0; height: 340px; object-fit: cover; object-position: 64% center; }
+    .hero-shade { background: linear-gradient(180deg, #155e85 0%, #155e85 48%, #155e8500 66%); }
+    .hero-inner { width: calc(100% - 42px); height: calc(100% - 70px); }
+    .hero-copy { top: 22px; width: 100%; max-width: 430px; }
+    .hero h1 { font-size: clamp(32px, 7.8vw, 43px); margin-bottom: 16px; }
+    .hero-copy > p { max-width: 390px; font-size: 16px; }
+    .hero-actions { align-items: flex-start; flex-direction: column; gap: 0; }
+    .hero-cta { margin-top: 15px; padding: 14px 20px; font-size: 15px; }
+    .hero-secondary { margin-top: 10px; padding: 12px 15px; font-size: 14px; }
+    .hero-note { font-size: 12px !important; }
+    .hero-proof { bottom: 22px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-cta { transition: none; } .hero-cta:hover { transform: none; } }
+</style>

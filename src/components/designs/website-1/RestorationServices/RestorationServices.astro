@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import extractionImage from './images/water-extraction.png';
+import dryingImage from './images/structural-drying.png';
+import basementImage from './images/basement-sump.png';
+import burstImage from './images/burst-pipe.png';
+import stormImage from './images/storm-water.png';
+import sewageImage from './images/sewage-cleanup.png';
+import moldImage from './images/mold-prevention.png';
+import commercialImage from './images/commercial-restoration.png';
+import rebuildImage from './images/rebuild-coordination.png';
+
+const services = [
+  { id: 'water-extraction', title: '24/7 Emergency Water Extraction', text: 'Standing water spreading across your floors? Our truck-mounted pumps pull bulk water out fast—stopping cabinet swelling, subfloor saturation, and secondary mold before they multiply.', link: 'Emergency water extraction in Atlanta', image: extractionImage, alt: 'Flood water across a hardwood floor inside a home', badges: ['Stops Swelling & Mold', 'Truck-Mounted Pumps', 'No Blank-Check Contracts'] },
+  { id: 'structural-drying', title: 'Structural, Ceiling & Hardwood Drying', text: 'Water stains on ceilings or cupping hardwood? Commercial dehumidifiers, cavity drying, and daily moisture checks dry hidden framing—not just the painted surface.', link: 'Structural drying and dehumidification', image: dryingImage, alt: 'Technician checking moisture in a floor with inspection equipment' },
+  { id: 'basement-crawlspace', title: 'Flooded Basement, Crawl Space & Sump Pump Cleanup', text: 'Standing water from a failed sump pump or Georgia red-clay seepage? We pump it out, pull soaked insulation, and dry joists before floors sag.', link: 'Atlanta basement and crawl space water removal', image: basementImage, alt: 'Technician servicing a sump pump in a flooded basement' },
+  { id: 'burst-pipe-cleanup', title: 'Burst Pipe, Water Heater & Appliance Overflow Cleanup', text: 'Ruptured supply line, failed water heater, or overflowing toilet or washer? We extract water and dry wall cavities immediately while coordinating directly with your plumber.', link: 'Burst pipe water damage cleanup', image: burstImage, alt: 'Plumber repairing a leaking pipe beneath a home' },
+  { id: 'storm-cleanup', title: 'Storm, Roof Leak & Flash Flood Cleanup', text: 'Heavy Atlanta thunderstorms or wind-driven rain pouring inside? We remove intruded water fast and stabilize wet ceilings, walls, and flooring to prevent structural rot.', link: 'Storm and flood damage cleanup in Atlanta', image: stormImage, alt: 'Technician inspecting a water line and yard after water intrusion' },
+  { id: 'sewage-cleanup', title: 'Sewage Backup & Category 3 Cleanup', text: 'Mainline backup or contaminated black water? We seal off the zone, remove unsafe porous materials, apply EPA-registered disinfectants, and eliminate lingering odors.', link: 'Sewage backup cleanup in Atlanta', image: sewageImage, alt: 'Technician clearing a backed-up sewer line outside a home' },
+  { id: 'mold-prevention', title: 'Mold Prevention & Antimicrobial Treatment', text: 'Worried about musty smells in Atlanta’s humidity? We apply targeted antimicrobial treatment inside the critical 24–48 hour window to stop mold before colonies spread.', link: 'Mold remediation in Atlanta', image: moldImage, alt: 'Restoration specialist measuring moisture around interior plumbing' },
+  { id: 'commercial-restoration', title: 'Commercial Water Damage Restoration', text: 'Water shutting down your Atlanta office, retail space, apartment, or HOA? Rapid-response crews extract, dry, and document losses cleanly to minimize tenant and business downtime.', link: 'Commercial water damage restoration in Atlanta', image: commercialImage, alt: 'Emergency technician clearing water from a tiled commercial washroom' },
+  { id: 'rebuild-coordination', title: 'Licensed Rebuild Coordination', text: 'Need drywall, flooring, or trim replaced once framing is verified dry? We coordinate a seamless handoff to vetted, state-licensed Georgia contractors using your documented scope.', link: 'Water damage reconstruction in Atlanta', image: rebuildImage, alt: 'Homeowner and contractor reviewing a restoration scope together' },
+];
+---
+<section class="restoration-services" id="restoration-services" aria-labelledby="restoration-services-title">
+  <div class="services-inner">
+    <h2 id="restoration-services-title">Emergency Water Restoration Services in Atlanta</h2>
+    <div class="services-grid">
+      {services.map((service) => (
+        <article class="service-item" id={service.id}>
+          <a class="service-photo" href={`#${service.id}`} aria-label={`View ${service.title}`}>
+            <Image src={service.image} alt={service.alt} widths={[480, 720, 960]} sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 33vw" loading="lazy" />
+            <span class="photo-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="service-content">
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+            {service.badges && <ul class="service-badges" aria-label="Service benefits">{service.badges.map((badge) => <li>{badge}</li>)}</ul>}
+            <a class="service-link" href={`#${service.id}`}>{service.link}<span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="dispatch-cta">
+      <p>Standing water right now? Call for immediate local dispatch.</p>
+      <a href="tel:+1404XXXXXXX">Call (404) XXX-XXXX <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  .restoration-services { padding: 86px 32px 96px; background: #fff; color: #173f49; }
+  .services-inner { width: min(1240px, 100%); margin: auto; }
+  .restoration-services h2 { max-width: 780px; margin: 0 0 38px; color: #173f49; font-size: clamp(34px, 4vw, 48px); font-weight: 750; line-height: 1.12; letter-spacing: -.04em; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 26px; row-gap: 42px; }
+  .service-item { display: flex; min-width: 0; flex-direction: column; border-bottom: 1px solid #dce6e9; transition: transform .28s ease; }
+  .service-item:hover { transform: translateY(-4px); }
+  .service-photo { position: relative; display: block; aspect-ratio: 1.58; overflow: hidden; border-radius: 12px; background: #dce8ec; }
+  .service-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, #082b3d40); content: ''; pointer-events: none; }
+  .service-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .3s ease; }
+  .service-item:hover .service-photo :global(img) { transform: scale(1.045); filter: saturate(1.06); }
+  .photo-arrow { position: absolute; z-index: 1; right: 12px; bottom: 12px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #ffffff75; border-radius: 50%; background: #fff; color: #155e85; font-size: 18px; transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+  .service-item:hover .photo-arrow { transform: rotate(45deg); background: #155e85; color: #fff; }
+  .service-content { display: flex; flex: 1; flex-direction: column; padding: 20px 2px 23px; }
+  .service-content h3 { margin: 0 0 10px; color: #173f49; font-size: 20px; font-weight: 750; line-height: 1.28; letter-spacing: -.025em; }
+  .service-content p { margin: 0; color: #4d626d; font-size: 15px; line-height: 1.62; }
+  .service-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; margin-top: auto; padding-top: 17px; color: #147da1; font-size: 13px; font-weight: 750; line-height: 1.4; text-decoration: none; }
+  .service-link span { display: inline-block; transition: transform .2s ease; }
+  .service-link:hover { color: #e45c3e; text-decoration: underline; text-underline-offset: 3px; }
+  .service-link:hover span { transform: translate(2px, -2px); }
+  .service-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 0; padding: 0; list-style: none; }
+  .service-badges li { padding: 6px 9px; border: 1px solid #c9e2eb; border-radius: 99px; background: #f1f8fa; color: #235c72; font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .dispatch-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 48px; padding: 27px 32px; border-radius: 14px; background: #155e85; box-shadow: 0 14px 32px #155e8518; }
+  .dispatch-cta p { margin: 0; color: #fff; font-size: 21px; font-weight: 750; letter-spacing: -.02em; }
+  .dispatch-cta a { display: inline-flex; align-items: center; gap: 14px; flex: 0 0 auto; padding: 14px 20px; border-radius: 99px; background: #ffe066; color: #173f49; font-size: 15px; font-weight: 800; text-decoration: none; transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease; }
+  .dispatch-cta a:hover { transform: translateY(-2px); background: #fff0a6; box-shadow: 0 7px 18px #082f483d; }
+  @supports (animation-timeline: view()) {
+    .service-item { animation: service-rise .6s ease both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  }
+  @keyframes service-rise { from { opacity: .45; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  @media (max-width: 980px) {
+    .restoration-services { padding: 70px 26px 78px; }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 34px; }
+    .service-content h3 { font-size: 19px; }
+    .dispatch-cta { margin-top: 36px; }
+  }
+  @media (max-width: 620px) {
+    .restoration-services { padding: 56px 20px 64px; }
+    .restoration-services h2 { margin-bottom: 28px; font-size: 34px; }
+    .services-grid { grid-template-columns: 1fr; row-gap: 22px; }
+    .service-photo { aspect-ratio: 1.65; border-radius: 9px; }
+    .service-content { padding: 16px 2px 21px; }
+    .service-content h3 { font-size: 20px; }
+    .service-content p { font-size: 15px; }
+    .dispatch-cta { align-items: flex-start; flex-direction: column; gap: 16px; margin-top: 30px; padding: 22px; }
+    .dispatch-cta p { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-item, .service-photo :global(img), .photo-arrow, .service-link span, .dispatch-cta a { transition: none; animation: none; }
+    .service-item:hover, .dispatch-cta a:hover { transform: none; }
+    .service-item:hover .service-photo :global(img) { transform: none; filter: none; }
+    .service-item:hover .photo-arrow { transform: none; }
+    .service-link:hover span { transform: none; }
+  }
+</style>

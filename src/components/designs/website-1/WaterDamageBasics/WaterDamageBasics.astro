@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import restorationImage from './images/water-damage-assessment.png';
+---
+
+<section class="water-damage-basics" id="water-damage-basics" aria-labelledby="water-damage-basics-title">
+  <div class="basics-inner">
+    <header class="basics-heading">
+      <h2 id="water-damage-basics-title">
+        What Is Water Damage Restoration
+        <span>and When Do You Need It?</span>
+      </h2>
+    </header>
+
+    <div class="basics-layout">
+      <figure class="basics-photo">
+        <Image
+          src={restorationImage}
+          alt="Standing water across a hardwood floor beside a damp interior wall"
+          widths={[640, 900, 1200]}
+          sizes="(max-width: 780px) 100vw, 46vw"
+          loading="lazy"
+        />
+      </figure>
+
+      <div class="answer-copy">
+        <p class="answer-label">Quick answer</p>
+        <p class="answer-definition">
+          Water damage restoration is the professional process of extracting standing water, drying hidden structural framing, sanitizing affected surfaces, and verifying dry moisture levels before repairs begin.
+        </p>
+        <div class="answer-rule" aria-hidden="true"></div>
+        <p class="answer-when">
+          <strong>Call a restoration crew immediately</strong> whenever you see standing water, active leaks, ceiling stains, basement seepage, or sudden musty odors in your Atlanta home or business.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .water-damage-basics { padding: 92px 32px 100px; background: #fff; color: #173f49; }
+  .basics-inner { width: min(1240px, 100%); margin: 0 auto; }
+  .basics-heading { max-width: 1000px; margin: 0 0 38px; }
+  .basics-heading h2 { margin: 0; color: #173f49; font-size: clamp(38px, 4.3vw, 56px); font-weight: 760; line-height: 1.1; letter-spacing: -.042em; }
+  .basics-heading h2 span { display: block; color: #147da1; }
+  .basics-layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: center; gap: clamp(42px, 6vw, 84px); }
+  .basics-photo { height: clamp(360px, 36vw, 460px); margin: 0; overflow: hidden; background: #e9eef0; }
+  .basics-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .45s ease; }
+  .basics-photo:hover :global(img) { transform: scale(1.025); }
+  .answer-copy { max-width: 560px; padding: 5px 0 5px clamp(26px, 3vw, 42px); border-left: 1px solid #d2e1e6; }
+  .answer-label { display: inline-block; margin: 0 0 22px; padding-top: 10px; border-top: 3px solid #e96745; color: #147da1; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .answer-definition, .answer-when { margin: 0; color: #4b6069; font-size: clamp(18px, 1.55vw, 20px); line-height: 1.75; }
+  .answer-when { color: #526a74; }
+  .answer-when strong { color: #173f49; font-weight: 760; }
+  .answer-rule { width: 58px; height: 2px; margin: 27px 0 23px; background: #e96745; }
+  @media (max-width: 900px) {
+    .water-damage-basics { padding: 76px 26px 82px; }
+    .basics-layout { gap: 34px; }
+    .basics-photo { height: 400px; }
+    .answer-copy { padding-left: 26px; }
+    .answer-definition, .answer-when { font-size: 17px; }
+  }
+  @media (max-width: 780px) {
+    .water-damage-basics { padding: 62px 20px 68px; }
+    .basics-heading { margin-bottom: 27px; }
+    .basics-heading h2 { font-size: clamp(34px, 7.5vw, 46px); }
+    .basics-layout { grid-template-columns: 1fr; gap: 27px; }
+    .basics-photo { height: min(64vw, 380px); }
+    .answer-copy { max-width: none; padding: 2px 0 2px 22px; }
+    .answer-label { margin-bottom: 17px; }
+    .answer-definition, .answer-when { font-size: 17px; }
+  }
+  @media (max-width: 480px) {
+    .basics-photo { height: 260px; }
+    .answer-copy { padding-left: 18px; }
+    .answer-rule { margin: 22px 0 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .basics-photo :global(img) { transition: none; }
+    .basics-photo:hover :global(img) { transform: none; }
+  }
+</style>

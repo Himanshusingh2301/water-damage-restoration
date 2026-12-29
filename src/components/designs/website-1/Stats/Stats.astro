@@ -1,0 +1,23 @@
+---
+const stats = [
+  { value: '24/7', label: 'Live Dispatch' },
+  { value: '~60-Min', label: 'Target Arrival' },
+  { value: 'Written', label: 'Scope First' },
+  { value: 'IICRC S500', label: 'Standard' },
+];
+---
+<section class="stats" id="service-facts" aria-label="Water restoration service commitments">
+  <div class="stats-inner">
+    {stats.map((stat) => <div class="stat"><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+  </div>
+</section>
+<style>
+.stats { padding: 33px 32px; background: #12628c; color: #fff; }
+.stats-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: min(1240px, 100%); margin: auto; }
+.stat { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 10px 28px; border-left: 1px solid #ffffff47; }
+.stat:first-child { padding-left: 0; border-left: 0; }
+.stat strong { font-size: clamp(25px, 2.5vw, 36px); font-weight: 800; line-height: 1.1; letter-spacing: -.045em; }
+.stat span { color: #d5edf7; font-size: 15px; font-weight: 650; line-height: 1.35; }
+@media (max-width: 780px) { .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } .stat:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 520px) { .stats { padding: 24px 20px; } .stat { padding: 10px 12px; } .stat strong { font-size: clamp(21px, 6vw, 30px); } .stat span { font-size: 13px; } }
+</style>

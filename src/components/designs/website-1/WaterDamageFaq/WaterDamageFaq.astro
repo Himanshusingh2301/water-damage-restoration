@@ -1,0 +1,125 @@
+---
+const questions = [
+  {
+    question: 'Who should I call first—a plumber or a water damage restoration company?',
+    answer: "Shut off your water and call both right away. A plumber fixes the broken pipe, while Sam's Water Damage Restorations extracts standing water and starts structural drying immediately—coordinating directly with your plumber so moisture doesn't sit and trigger mold.",
+  },
+  {
+    question: "How fast can Sam's Water Damage Restorations arrive in Atlanta?",
+    answer: 'Our local crews target ~60-minute arrival across ITP and Metro Atlanta (Fulton, DeKalb, Cobb, and Gwinnett) 24/7. During city-wide severe storms with heavy call volume, arrival typically runs 90–120 minutes, and our live dispatcher gives you an honest ETA upfront.',
+  },
+  {
+    question: 'How long does water damage drying and restoration take?',
+    answer: 'Active structural drying typically takes 3 to 5 days, though peak Atlanta summer humidity or dense hardwood and plaster can add 1 to 2 days. If drywall, trim, or flooring needs replacement, rebuild timelines usually run 1 to 4 weeks depending on materials and adjuster approval.',
+  },
+  {
+    question: 'How quickly can repairs start after my home is dry?',
+    answer: 'We send your documented scope and moisture clearance directly to our vetted, Georgia-licensed rebuild partners while drying wraps up—so material ordering and scheduling start without weeks of waiting between contractors.',
+  },
+  {
+    question: 'Can I stay in my Atlanta home while drying equipment is running?',
+    answer: 'In most clean-water (Category 1) losses, yes—though commercial dehumidifiers and air movers are loud and warm. For Category 3 sewage backups, heavy mold containment, or whole-home flooding, we recommend staying elsewhere until containment and sanitization clear.',
+  },
+  {
+    question: 'Will I owe extra money if my insurance company disputes the estimate?',
+    answer: 'We prevent surprise gaps by showing live moisture readings, writing itemized scopes adjusters recognize, and reviewing your policy coverage before tear-out begins. On covered claims within your policy limits, you pay your deductible—and we flag any mold or sewer caps upfront.',
+  },
+  {
+    question: 'Do you handle both residential homes and commercial buildings in Atlanta?',
+    answer: 'Yes. We dispatch 24/7 for single-family homes, historic bungalows, condos, HOAs, offices, retail spaces, and multi-unit properties across Metro Atlanta—minimizing business interruption and tenant downtime.',
+  },
+];
+---
+
+<section class="water-faq" id="water-damage-faq" aria-labelledby="water-faq-title">
+  <div class="faq-inner">
+    <header class="faq-heading">
+      <span class="faq-eyebrow">QUESTIONS, ANSWERED</span>
+      <h2 id="water-faq-title">Frequently Asked Questions About Water Damage Restoration in Atlanta</h2>
+      <span class="heading-accent" aria-hidden="true"></span>
+    </header>
+
+    <div class="faq-list">
+      {questions.map((item, index) => (
+        <details class="faq-item" open={index === 0}>
+          <summary>
+            <span class="faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.question}</h3>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer"><p>{item.answer}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.water-faq .faq-item').forEach((item) => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector('.faq-answer');
+    if (!summary || !answer) return;
+
+    summary.addEventListener('click', (event) => {
+      if (reducedMotion.matches) return;
+      event.preventDefault();
+      if (item.dataset.animating === 'true') return;
+
+      const closing = item.open;
+      if (!closing) item.open = true;
+      const height = answer.scrollHeight;
+      item.dataset.animating = 'true';
+      const frames = closing
+        ? [{ height: `${height}px`, opacity: 1 }, { height: '0px', opacity: 0 }]
+        : [{ height: '0px', opacity: 0 }, { height: `${height}px`, opacity: 1 }];
+      const animation = answer.animate(frames, { duration: 340, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      animation.onfinish = () => {
+        if (closing) item.open = false;
+        delete item.dataset.animating;
+      };
+      animation.oncancel = () => { delete item.dataset.animating; };
+    });
+  });
+</script>
+
+<style>
+  .water-faq { padding: 100px 32px 112px; background: #f4f8fa; color: #173f49; }
+  .faq-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(52px, 7vw, 110px); width: min(1240px, 100%); margin: auto; }
+  .faq-heading { align-self: start; position: sticky; top: 40px; }
+  .faq-eyebrow { color: #147da1; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+  .faq-heading h2 { max-width: 490px; margin: 17px 0 0; font-size: clamp(34px, 3.2vw, 46px); line-height: 1.18; letter-spacing: -.04em; }
+  .heading-accent { display: block; width: 78px; height: 4px; margin-top: 28px; background: #e96745; }
+  .faq-list { border-top: 2px solid #103c55; }
+  .faq-item { border-bottom: 1px solid #cbdde4; }
+  .faq-item summary { display: grid; grid-template-columns: 35px minmax(0, 1fr) 32px; align-items: start; gap: 20px; padding: 25px 2px; cursor: pointer; list-style: none; transition: padding-left .25s ease, color .25s ease; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { padding-left: 10px; color: #147da1; }
+  .faq-item summary:focus-visible { outline: 3px solid #e96745; outline-offset: 4px; }
+  .faq-number { padding-top: 5px; color: #e96745; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+  .faq-item h3 { margin: 0; font-size: clamp(18px, 1.6vw, 22px); font-weight: 750; line-height: 1.35; letter-spacing: -.022em; }
+  .faq-toggle { position: relative; width: 30px; height: 30px; border: 1px solid #87aebc; border-radius: 50%; transition: background-color .3s ease, border-color .3s ease, transform .3s ease; }
+  .faq-toggle::before, .faq-toggle::after { position: absolute; top: 13px; left: 8px; width: 12px; height: 2px; background: #147da1; content: ''; transition: transform .3s ease, background-color .3s ease; }
+  .faq-toggle::after { transform: rotate(90deg); }
+  .faq-item[open] .faq-toggle { border-color: #e96745; background: #e96745; transform: rotate(90deg); }
+  .faq-item[open] .faq-toggle::before, .faq-item[open] .faq-toggle::after { background: #fff; }
+  .faq-item[open] .faq-toggle::after { transform: rotate(0); }
+  .faq-answer { overflow: hidden; padding: 0 50px 26px 57px; }
+  .faq-answer p { max-width: 610px; margin: 0; color: #4d6570; font-size: 16px; line-height: 1.72; }
+  @media (max-width: 850px) {
+    .water-faq { padding: 76px 26px 88px; }
+    .faq-inner { grid-template-columns: 1fr; gap: 38px; }
+    .faq-heading { position: static; }
+    .faq-heading h2 { max-width: 750px; }
+  }
+  @media (max-width: 600px) {
+    .water-faq { padding: 64px 20px 76px; }
+    .faq-heading h2 { font-size: clamp(30px, 7vw, 39px); }
+    .faq-item summary { grid-template-columns: 28px minmax(0, 1fr) 30px; gap: 10px; padding: 22px 0; }
+    .faq-item summary:hover { padding-left: 0; }
+    .faq-item h3 { font-size: 18px; }
+    .faq-answer { padding: 0 15px 25px 38px; }
+    .faq-answer p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .faq-item summary, .faq-toggle, .faq-toggle::before, .faq-toggle::after { transition: none; } }
+</style>

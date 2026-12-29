@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import historicImage from './images/historic-home.png';
+import condoImage from './images/condo-office.png';
+import clayImage from './images/atlanta-red-clay.png';
+import suburbanImage from './images/suburban-pipes.png';
+
+const patterns = [
+  { title: 'Historic Intown Homes (Virginia-Highland, Grant Park, Inman Park, Kirkwood, Decatur)', text: 'Pre-1978 bungalows with vented crawl spaces, original heart-pine floors, and plaster walls—requiring careful in-place drying and checks for suspected lead or asbestos before cutting.', image: historicImage, alt: 'Water damage along a wall and hardwood floor in an older home' },
+  { title: 'Buckhead & Midtown Condos, Townhomes & Offices', text: 'Multi-story supply-line risers and upstairs appliance leaks that travel across shared walls and commercial suites, needing fast containment to limit multi-unit claims.', image: condoImage, alt: 'Technician responding to water damage in a commercial interior' },
+  { title: 'Finished Basements & Creek Corridors (Brookhaven, East Cobb, Peachtree Creek, Proctor Creek)', text: 'Dense Georgia red clay holds storm runoff against block foundations and overwhelms aging sump pumps during heavy rain.', image: clayImage, alt: 'Atlanta red clay near a neighborhood home and buried water line' },
+  { title: 'North & West Metro Suburbs (Sandy Springs, Marietta, Alpharetta, Dunwoody, Smyrna)', text: 'Uninsulated attic and crawl space water lines prone to sudden winter freeze bursts, plus aging water heaters in upper-floor closets.', image: suburbanImage, alt: 'Technician repairing a damaged pipe beneath a home' },
+];
+
+const standards = [
+  { title: 'IICRC S500 & S520 Standards', text: 'Crews follow recognized water-drying and mold-containment protocols so your restoration holds up to adjuster review.' },
+  { title: 'Pre-1978 Lead & Asbestos Safety', text: 'For work that disturbs painted surfaces in pre-1978 homes, we use EPA Lead-Safe (RRP) practices. When suspected asbestos-containing materials may be disturbed, we coordinate accredited testing before demolition.' },
+  { title: 'Clean Containment & Furniture Protection', text: 'We seal off unaffected rooms with poly sheeting, protect salvageable furniture, and keep work zones clean during tear-out.' },
+  { title: 'Category 3 Contaminated-Water Safety', text: 'Sewage and storm-flood jobs use sealed containment, protective gear, and EPA-registered disinfectants.' },
+  { title: 'Georgia-Licensed Rebuild Coordination', text: 'Georgia requires a license for covered residential and commercial general contractor work. Our vetted Georgia-licensed rebuild partners coordinate compliant build-back; qualifying residential contracts over $2,500 also require a written warranty.' },
+];
+---
+
+<section class="atlanta-field-guide" id="atlanta-field-guide" aria-labelledby="atlanta-field-guide-title">
+  <div class="guide-inner">
+    <h2 id="atlanta-field-guide-title">Built for Atlanta Homes, Red Clay &amp; Georgia Safety Rules</h2>
+
+    <div class="patterns-area">
+      <h3>Common Water Damage Patterns Across Atlanta Neighborhoods</h3>
+      <ol class="pattern-story">
+        {patterns.map((pattern, index) => (
+          <li>
+            <figure><Image src={pattern.image} alt={pattern.alt} widths={[450, 680, 900]} sizes="(max-width: 650px) 100vw, (max-width: 1000px) 38vw, 22vw" loading="lazy" /></figure>
+            <div class="pattern-copy"><span class="item-number">{String(index + 1).padStart(2, '0')}</span><strong>{pattern.title}</strong><p>{pattern.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="standards-area">
+      <h3>Certifications &amp; Georgia Compliance That Protect Your Property</h3>
+      <ol class="standards-list">
+        {standards.map((standard, index) => (
+          <li><div class="standard-title"><span class="item-number">{String(index + 1).padStart(2, '0')}</span><strong>{standard.title}</strong></div><p>{standard.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .atlanta-field-guide { padding: 58px 32px 92px; background: #fff; color: #173f49; }
+  .guide-inner { width: min(1240px, 100%); margin: auto; }
+  .guide-inner > h2 { max-width: 1150px; margin: 0 0 34px; font-size: clamp(32px, 3vw, 42px); font-weight: 760; line-height: 1.15; letter-spacing: -.035em; }
+  .patterns-area h3, .standards-area h3 { max-width: 900px; margin: 0 0 18px; color: #147da1; font-size: clamp(16px, 1.5vw, 19px); font-weight: 800; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
+  .pattern-story { margin: 0; padding: 0; border-top: 2px solid #103c55; list-style: none; }
+  .pattern-story li { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: stretch; min-height: 278px; padding: 18px 0; border-bottom: 1px solid #d5e4e9; }
+  .pattern-story li:nth-child(even) { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); }
+  .pattern-story li:nth-child(even) figure { grid-column: 2; grid-row: 1; }
+  .pattern-story li:nth-child(even) .pattern-copy { grid-column: 1; grid-row: 1; padding-left: 0; padding-right: clamp(36px, 6vw, 82px); }
+  .pattern-story figure { min-width: 0; height: 260px; margin: 0; overflow: hidden; background: #e3edf0; }
+  .pattern-story figure :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s ease; }
+  .pattern-story li:hover figure :global(img) { transform: scale(1.025); }
+  .pattern-copy { display: flex; justify-content: center; flex-direction: column; padding: 18px 0 18px clamp(36px, 6vw, 82px); }
+  .item-number { display: block; margin-bottom: 14px; color: #e96745; font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+  .pattern-copy strong { display: block; max-width: 570px; margin-bottom: 13px; font-size: clamp(21px, 2.2vw, 28px); font-weight: 760; line-height: 1.24; letter-spacing: -.025em; }
+  .pattern-copy p { max-width: 580px; margin: 0; color: #526a74; font-size: 16px; line-height: 1.62; }
+  .standards-area { margin-top: 84px; }
+  .standards-list { margin: 0; padding: 0; border-top: 2px solid #103c55; list-style: none; }
+  .standards-list li { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: 45px; padding: 25px 6px; border-bottom: 1px solid #d5e4e9; transition: background-color .22s ease; }
+  .standards-list li:hover { background: #f3f8fa; }
+  .standard-title { display: flex; align-items: baseline; gap: 19px; }
+  .standard-title .item-number { flex: 0 0 auto; margin: 0; }
+  .standard-title strong { font-size: 19px; font-weight: 760; line-height: 1.3; letter-spacing: -.02em; }
+  .standards-list p { max-width: 750px; margin: 0; color: #526a74; font-size: 16px; line-height: 1.63; }
+  @media (max-width: 1000px) {
+    .atlanta-field-guide { padding: 54px 26px 78px; }
+    .pattern-story li, .pattern-story li:nth-child(even) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .pattern-story li:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+    .pattern-story figure { height: 245px; }
+    .pattern-copy { padding-left: 30px; }
+    .pattern-story li:nth-child(even) .pattern-copy { padding-right: 30px; }
+    .pattern-copy strong { font-size: 21px; }
+  }
+  @media (max-width: 700px) {
+    .atlanta-field-guide { padding: 48px 20px 70px; }
+    .guide-inner > h2 { margin-bottom: 28px; font-size: clamp(30px, 7vw, 38px); }
+    .patterns-area h3, .standards-area h3 { margin-bottom: 17px; font-size: 16px; }
+    .standards-area { margin-top: 60px; }
+    .standards-list li { grid-template-columns: 1fr; gap: 7px; padding: 22px 0; }
+    .standards-list p { padding-left: 30px; font-size: 15px; }
+  }
+  @media (max-width: 650px) {
+    .pattern-story li, .pattern-story li:nth-child(even) { display: flex; flex-direction: column; padding: 16px 0 23px; }
+    .pattern-story figure, .pattern-story li:nth-child(even) figure { order: 0; width: 100%; height: 220px; }
+    .pattern-copy, .pattern-story li:nth-child(even) .pattern-copy { order: 1; padding: 21px 4px 0; }
+    .pattern-copy .item-number { margin-bottom: 11px; }
+    .pattern-copy strong { font-size: 20px; }
+    .pattern-copy p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pattern-story figure :global(img), .standards-list li { transition: none; } .pattern-story li:hover figure :global(img) { transform: none; } }
+</style>
